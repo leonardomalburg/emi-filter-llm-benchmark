@@ -1,0 +1,38 @@
+# Loaded LC fine-tuning pilot data
+
+This pilot contains 96 training and 24 validation examples of an ideal loaded
+second-order LC low-pass filter. Each example pairs a question with a numerical
+answer and equations. Within each split, half of the cases have a peak above
+the low-frequency level. Component combinations are distinct across splits and
+exclude the six current benchmark cases, the earlier 10-ohm and 50-ohm cases,
+and the worked example in the knowledge base.
+
+The examples are synthetic and were generated using `lowpass.py`. A separate
+complex-impedance calculation checked the generated half-power cutoff values.
+The examples share one topology and a narrow question style, so this dataset is
+an initial experiment and is not evidence of general EMI-filter capability.
+The model outputs numerical answers directly. Tool invocation and the use of
+retrieved documents are not represented in these examples.
+
+The current six benchmark cases have already been inspected during development.
+Reserve a fresh, untouched test set before claiming independent generalization.
+The validation split is for monitoring development; it is not the final test.
+After fine-tuning, run the same baseline conditions and settings where possible,
+and assess results, explanations, extraction failures, and incomplete responses.
+
+## Files
+
+- `train.jsonl` contains 96 training examples.
+- `validation.jsonl` contains 24 validation examples.
+- `generate_pilot.py` recreates them from the project solver using a fixed seed.
+
+Each JSONL row has a `messages` array with a user message and an assistant
+message. A training service may require conversion to its own schema. No model
+has been fine-tuned with this data. Review the data and provider compatibility
+before starting a training job.
+
+To reproduce the data from the project root, run
+
+```powershell
+python fine_tuning\generate_pilot.py
+```

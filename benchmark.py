@@ -278,6 +278,8 @@ def main():
     parser.add_argument("mode", choices=("check", "raw", "context", "rag", "rag-analytical", "analytical", "analytical-units", "analytical-units-context", "reference-inputs"))
     parser.add_argument("--source-ohm", type=int, choices=(10, 50), default=None)
     parser.add_argument("--case", help="Case identifier from evaluation_cases.json.")
+    parser.add_argument("--case-file", type=Path, default=ROOT / "evaluation_cases.json",
+                        help="JSON file containing cases (default: evaluation_cases.json).")
     parser.add_argument(
         "--replay-extraction", type=Path,
         help="Reuse an analytical-units extraction from a saved run and request only the final summary.",
@@ -292,7 +294,7 @@ def main():
     case = None
     if args.case:
         try:
-            cases = json.loads((ROOT / "evaluation_cases.json").read_text(encoding="utf-8"))
+            cases = json.loads(args.case_file.read_text(encoding="utf-8-sig"))
             case = cases[args.case]
         except (OSError, ValueError, KeyError) as error:
             parser.error(f"Cannot load case {args.case!r}: {error}")

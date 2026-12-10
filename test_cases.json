@@ -1,0 +1,8 @@
+{
+  "test_001": {"source_resistance_ohm": 7.5, "load_resistance_ohm": 120, "inductance_uH": 68, "capacitance_nF": 150},
+  "test_002": {"source_resistance_ohm": 82, "load_resistance_ohm": 47, "inductance_uH": 270, "capacitance_nF": 33},
+  "test_003": {"source_resistance_ohm": 18, "load_resistance_ohm": 150, "inductance_uH": 560, "capacitance_nF": 15},
+  "test_004": {"source_resistance_ohm": 120, "load_resistance_ohm": 82, "inductance_uH": 150, "capacitance_nF": 180},
+  "test_005": {"source_resistance_ohm": 27, "load_resistance_ohm": 56, "inductance_uH": 82, "capacitance_nF": 68},
+  "test_006": {"source_resistance_ohm": 6.8, "load_resistance_ohm": 39, "inductance_uH": 820, "capacitance_nF": 390}
+}
