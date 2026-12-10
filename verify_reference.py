@@ -1,5 +1,6 @@
 """Check the closed-form solver against circuit equations and a frequency sweep."""
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -48,8 +49,12 @@ def circuit_reference(rs, rl, inductance, capacitance):
 
 
 def main():
-    path = Path(__file__).with_name("evaluation_cases.json")
-    cases = json.loads(path.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case-file", type=Path,
+                        default=Path(__file__).with_name("evaluation_cases.json"),
+                        help="JSON file containing the circuit cases to verify.")
+    path = parser.parse_args().case_file
+    cases = json.loads(path.read_text(encoding="utf-8-sig"))
     for name, case in cases.items():
         inputs = {
             "source_resistance_ohm": case["source_resistance_ohm"],

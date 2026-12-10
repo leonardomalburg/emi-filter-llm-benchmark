@@ -71,7 +71,12 @@ python fine_tuning/score_rag_comparison.py fine_tuning/rag_comparison_results.js
 
 The script flags missing rows; table parsing and explanations need manual
 inspection. The four references were also checked using the state equations
-and numerical impedance calculation in `verify_reference.py`.
+and numerical impedance calculation. The following command checks all six
+cases in the file, including the four used in this comparison:
+
+```powershell
+python verify_reference.py --case-file test_cases.json
+```
 
 The Hugging Face L4 job completed in approximately 26 minutes from creation
 to completion, corresponding to about $0.35 at the listed $0.013333/minute
