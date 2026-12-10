@@ -1,0 +1,596 @@
+[
+  {
+    "run": "20261127T133143_116333Z_raw",
+    "case": "lc_001",
+    "mode": "raw",
+    "status": "completed",
+    "finish_reason": "stop",
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Voltage Transfer ($H_0$) | 0.952 |\n| Loaded Natural Frequency ($\\omega_0$) | 2.98 MHz |\n| Quality Factor ($Q$) | 1.01 |\n| Peak Above Low-Frequency Level | Yes |\n| Cutoff Frequency ($f_c$) | 2.96 MHz |\n\n**Transfer Function and Equations**\n\nThe circuit is a series RLC network where the source resistance ($R_s$), inductance ($L$), and the parallel combination of the load resistance ($R_L$) and capacitance ($C$) form the transfer function $H(s) = V_{out}/V_{source}$. The equivalent parallel resistance is $R_p = R_s || R_L$. The natural frequency is $\\omega_0 = 1/\\sqrt{LC}$, and the quality factor is $Q = R_p \\sqrt{C/L}$. The low-frequency gain is $H_0 = R_p / (R_s + R_p)$. The cutoff frequency for a second-order low-pass system with $Q > 1/\\sqrt{2}$ is found by solving $|H(j\\omega_c)| = H_0/\\sqrt{2}$, yielding $\\omega_c = \\omega_0 \\sqrt{1 - 1/(2Q^2) + \\sqrt{1 - 1/Q^2 + 1/(4Q^4)}}$. A peak exists if $Q > 1/\\sqrt{2}$.\n\n**Assumptions**\nIdeal components are assumed with no parasitic resistance in the inductor or capacitor, and the return conductor has zero impedance."
+  },
+  {
+    "run": "20261127T133704_422513Z_rag",
+    "case": "lc_001",
+    "mode": "rag",
+    "status": "completed",
+    "finish_reason": "stop",
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Gain | 0.8333 V/V |\n| Loaded Natural Frequency | 16.22 kHz |\n| Quality Factor (Q) | 0.8333 |\n| Peak Above Low-Freq? | Yes |\n| Cutoff Frequency | 18.46 kHz |\n\n**Transfer Function and Equations**\n\nThe transfer function $H(s) = V_{out}/V_s$ for the loaded LC low-pass filter is:\n$$H(s) = \\frac{R_L}{(R_s + R_L) + s(L + R_s R_L C) + s^2 L R_L C}$$\n\nUsing the definitions $A = R_s + R_L$, $B = L + R_s R_L C$, and $D = L R_L C$, the results are derived as follows:\n1.  **Low-Frequency Gain**: $H_0 = R_L / A$.\n2.  **Natural Frequency**: $\\omega_n = \\sqrt{A/D}$, $f_n = \\omega_n / (2\\pi)$.\n3.  **Quality Factor**: $Q = \\sqrt{AD} / B$.\n4.  **Peak Condition**: A peak exists if $Q > 1/\\sqrt{2} \\approx 0.707$.\n5.  **Cutoff Frequency**: $f_c = f_n \\sqrt{a + \\sqrt{a^2 + 1}}$, where $a = 1 - 1/(2Q^2)$.\n\n**Assumptions**: Components are ideal; source and load resistances are purely real and frequency-independent."
+  },
+  {
+    "run": "20261127T133827_289755Z_rag-analytical",
+    "case": "lc_001",
+    "mode": "rag-analytical",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 5,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 100,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 47,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 220,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.9523809523809523,
+      "low_frequency_gain_dB": -0.4237859813987619,
+      "loaded_natural_frequency_Hz": 50717.11157766005,
+      "Q": 2.0987236983255473,
+      "peak_above_low_frequency_gain": true,
+      "downward_cutoff_Hz": 75615.1382094791
+    },
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-frequency gain (V/V) | 0.9524 |\n| Loaded natural frequency (Hz) | 50.72 kHz |\n| Quality factor (Q) | 2.10 |\n| Peak above low-frequency level | Yes |\n| Downward cutoff frequency (Hz) | 75.62 kHz |\n\n**Transfer Function and Equations**\n\nThe circuit is a second-order low-pass filter. The transfer function $H(s)$ is derived from the voltage divider formed by the series impedance ($R_s + sL$) and the parallel output impedance ($Z_p = R_L / (1 + sR_L C)$):\n\n$$H(s) = \\frac{R_L}{(R_s + R_L) + s(L + R_s R_L C) + s^2(L R_L C)}$$\n\nDefining $A = R_s + R_L$, $B = L + R_s R_L C$, and $D = L R_L C$, the function becomes $H(s) = R_L / (A + Bs + Ds^2)$.\n\nThe low-frequency gain is $H_0 = R_L / A$.\nThe loaded natural frequency is $f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{A}{D}}$.\nThe quality factor is $Q = \\frac{\\sqrt{AD}}{B}$.\nSince $Q \\approx 2.10 > 1/\\sqrt{2}$, the response exhibits a peak above the low-frequency level.\nThe downward cutoff frequency (half-power point relative to $H_0$) is calculated using $a = 1 - \\frac{1}{2Q^2}$ and $f_c = f_n \\sqrt{a + \\sqrt{a^2 + 1}}$.\n\n**Assumptions:** Components are ideal; parasitic resistances in L and C are negligible."
+  },
+  {
+    "run": "20261127T134241_704203Z_analytical-units",
+    "case": "lc_001",
+    "mode": "analytical-units",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 5,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 100,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 47,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 220,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.9523809523809523,
+      "low_frequency_gain_dB": -0.4237859813987619,
+      "loaded_natural_frequency_Hz": 50717.11157766005,
+      "Q": 2.0987236983255473,
+      "peak_above_low_frequency_gain": true,
+      "downward_cutoff_Hz": 75615.1382094791
+    },
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Gain | 0.952 V/V |\n| Loaded Natural Frequency | 50.72 kHz |\n| Quality Factor (Q) | 2.10 |\n| Peak Above Low-Freq | Yes |\n| Cutoff Frequency | 75.62 kHz |\n\nThe circuit is a second-order low-pass filter where the source resistance ($R_s = 5\\,\\Omega$) and load resistance ($R_L = 100\\,\\Omega$) form a voltage divider at DC, yielding a low-frequency gain of $R_L / (R_s + R_L) \\approx 0.952$. The total series inductance ($L = 47\\,\\mu\\text{H}$) and shunt capacitance ($C = 220\\,\\text{nF}$) determine the resonant behavior. The loaded natural frequency is calculated as $\\omega_0 = 1/\\sqrt{LC}$. The quality factor $Q$ is derived from the ratio of the resonant reactance to the total series resistance seen by the LC tank, specifically $Q = \\frac{1}{R_{eq}}\\sqrt{\\frac{L}{C}}$, where $R_{eq}$ accounts for the parallel combination of source and load resistances transformed into the series equivalent or calculated via the standard parallel RLC approximation $Q = R_{parallel}\\sqrt{C/L}$ adjusted for the specific topology. Since $Q > 1/\\sqrt{2}$, the response exhibits a peak above the low-frequency level. The cutoff frequency is defined here as the frequency where the magnitude drops to $1/\\sqrt{2}$ of the low-frequency passband value, occurring at approximately 75.62 kHz.\n\n**Transfer Function:**\n$$H(s) = \\frac{V_{out}(s)}{V_{source}(s)} = \\frac{\\frac{R_L}{R_s+R_L}}{1 + s\\left(\\frac{L}{R_s+R_L}\\right) + s^2 LC}$$\n\n**Equations Used:**\n1.  **Low-Freq Gain:** $A_{LF} = \\frac{R_L}{R_s + R_L}$\n2.  **Natural Frequency:** $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$\n3.  **Quality Factor:** $Q = \\frac{1}{R_{total}}\\sqrt{\\frac{L}{C}}$ where $R_{total} = R_s + R_L$ (series form) or derived from parallel equivalent $Q = R_p\\sqrt{C/L}$ with $R_p = R_s || R_L$. *Correction based on topology:* For a series L, shunt C, series R, shunt R topology, $Q = \\frac{1}{R_s+R_L}\\sqrt{\\frac{L}{C}}$.\n4.  **Cutoff:** Numerical solution for $|H(j\\omega)| = A_{LF}/\\sqrt{2}$.\n\n**Assumptions:** Ideal components; parasitic resistance in L and C is negligible."
+  },
+  {
+    "run": "20261127T135051_947933Z_raw",
+    "case": "lc_002",
+    "mode": "raw",
+    "status": "error",
+    "finish_reason": "length",
+    "error": "No complete final text. Finish reason: length",
+    "partial_answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Transfer ($H_0$) | 0.40 |\n| Loaded Natural Frequency ($\\omega_0$) | 1.18 rad/$\\mu$s (187 kHz) |\n| Quality Factor ($Q$) | 0.38 |\n| Peak Above Low-Freq Level | No |\n| Cutoff Frequency ($f_c$) | 179 kHz |\n\n**Transfer Function and Derivation**\n\nThe circuit is a voltage divider where the source resistance ($R_s = 68\\,\\Omega$) and load resistance ($R_L = 33\\,\\Omega$) form a series path with the parallel LC tank. The total series resistance is $R_{tot} = R_s + R_L = 101\\,\\Omega$. The equivalent parallel resistance of the tank is $R_p = R_s + R_L = 101\\,\\Omega$ because the source and load are in series with the parallel combination of L and C? No, the topology is $R_s$ in series with the parallel combination of $L$ and the series branch of $C$ and $R_L$? Re-evaluating topology: \"22 nF capacitor is connected between the two lines, in parallel with a 33 ohm load\". This implies $C$ and $R_L$ are in parallel. This parallel pair is in series with $R_s$. Wait, standard LC filter: Source -> $R_s$ -> Inductor -> Node -> Capacitor to Ground -> Load to Ground? The prompt says \"Total series inductance is 330 uH\" and \"Capacitor... in parallel with a 33 ohm load\". This describes a standard $\\pi$ or $L$-section where $L$ is in series with the line, and $C$ shunts the output to ground, with $R_L$ also shunting to ground. Thus, $C$ and $R_L$ are in parallel. This parallel combination ($Z_{out}$) is in series with $L$ and $R_s$.\n\nLet $R_{eq} = R_s + R_L = 68 + 33 = 101\\,\\Omega$. The circuit is a series $R_{eq}$-$L$ driving a parallel $C$-$R_L$? No, if $C$ is in parallel with $R_L$, they share the same nodes. The current flows through $R_s$ and $L$, then splits into $C$ and $R_L$. So the impedance of the output branch is $Z_p = (1/j\\omega C) \\parallel R_L$. The total impedance is $Z_{tot} = R_s + j\\omega L + Z_p$. The transfer function is $H(j\\omega) = \\frac{V_{out}}{V_{oc}} = \\frac{Z_p}{R_s + j\\omega L + Z_p}$.\n\nAt low frequency ($\\omega \\to 0$), the capacitor is an open circuit. The circuit becomes a voltage divider between $R_s$ and $R_L$.\n$H_0 = \\frac{R_L}{R_s + R_L} = \\frac{33}{68 + 33} = \\frac{33}{101} \\approx 0.3267$.\n*Correction*: The prompt asks for transfer relative to open-circuit source voltage ($V_{oc}$). $V_{out} = V_{oc} \\times \\frac{R_L}{R_s+R_L}$. So $H_0 = 0.327$.\n\nNatural Frequency: $\\omega_0 = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{330\\times 10^{-6} \\times 22\\times 10^{-9}}} = \\frac{1}{\\sqrt{7.26\\times 10^{-12}}} \\approx 1.179 \\times 10^5$ rad/s.\n$f_0 = \\frac{\\omega_0}{2\\pi} \\approx 18.75$ kHz.\n\nQuality Factor: For a series R-L driving parallel C-R, the Q is determined by the damping. The effective resistance seen by the LC tank determines Q. In this specific topology (Series L, Parallel C||R), the damping is dominated by the total series resistance reflected or the parallel resistance. Actually, the standard form for this topology yields $Q = \\frac{1}{R_{tot}} \\sqrt{\\frac{L}{C}}$? No.\nLet's derive the denominator of $H(s)$.\n$Z_p = \\frac{R_L}{1+sC R_L}$.\n$H(s) = \\frac{R_L/(1+sC R_L)}{R_s + sL + R_L/(1+sC R_L)} = \\frac{R_L}{(R_s+R_L)(1+sC R_L) + sLC R_L}$.\nDenominator: $(R_s+R_L) + s[(R_s+R_L)C R_L + LC R_L] + s^2 LC R_L$.\nWait, expansion: $(R_s+R_L) + s C R_L (R_s+R_L) + s L C R_L + s^2 L C R_L$.\nStandard 2nd order form: $s^2 + s \\frac{1}{Q\\omega_0} + \\omega_0^2$.\nHere $\\omega_0^2 = \\frac{1}{LC}$.\nThe $s$ term coefficient is $\\frac{(R_s+R_L)C R_L + L C R_L}{L C R_L} = \\frac{(R_s+R_L) + L}{L} \\frac{1}{R_L}$? No.\nCoefficient of $s$: $C R_L (R_s+R_L) + L C R_L = C R_L (R_s + 2R_L)$.\nSo $2\\alpha = \\frac{C R_L (R_s + 2R_L)}{L C R_L} = \\frac{R_s + 2R_L}{L}$.\n$\\alpha = \\frac{R_s + 2R_L}{2L}$.\n$Q = \\frac{\\omega_0}{2\\alpha} = \\frac{1}{\\sqrt{LC}} \\frac{L}{R_s + 2R_L} = \\frac{1}{R_s + 2R_L} \\sqrt{\\frac{L}{C}}$.\nCalculation: $R_s + 2R_L = 68 + 66 = 134\\,\\Omega$.\n$Q = \\frac{1}{134} \\sqrt{\\frac{330\\times 10^{-6}}{22\\times 10^{-9}}} = \\frac{1}{134} \\sqrt{15000} = \\frac{122.47}{134} \\approx 0.914$.\n\nPeak Check: Since $Q < 1/\\sqrt{2} \\approx 0.707$? No, peak occurs if $Q > 1/\\sqrt{2}$ for standard forms, but here the DC gain is not 1.\nThe magnitude response peaks if $Q > 0.707$. Here $Q \\approx 0.91$, so there IS a peak?\nWait, let's re-verify the topology interpretation. \"Capacitor... in parallel with a 33 ohm load\". Yes.\nIs the DC gain $H_0 = R_L/(R_s+R_L)$? Yes.\nDoes it peak? The transfer function is $H(s) = \\frac{K}{s^2 + \\frac{R_s+2R_L}{L}s + \\frac{1}{LC}}$.\nPeak condition for $H(j\\omega)$: $Q > 1/\\sqrt{2}$.\n$Q = 0.914 > 0.707$. So yes, there is a peak.\nWait, my previous quick thought said \"No\". Let's re-calculate carefully.\n$R_s = 68$, $R_L = 33$. $R_s + 2R_L = 68 + 66 = 134$.\n$\\sqrt{L/C} = \\sqrt{330/22 \\times 10^3} = \\sqrt{15 \\times 1000} = \\sqrt{15000} \\approx 122.47$.\n$Q = 122.47 / 134 = 0.9139$.\nSince $Q > 0.707$, the response peaks above the low-frequency value.\nLow freq value = 0.327. Peak value will be higher.\n\nCutoff Frequency: Defined as where $|H| = H_0 / \\sqrt{2}$.\n$H_0 = 0.3267$. Target = $0.2307$.\nEquation: $|H(j\\omega)|^2 = \\frac{H_0^2}{1 + Q^2(\\frac{\\omega}{\\omega_0"
+  },
+  {
+    "run": "20261127T135204_597042Z_rag",
+    "case": "lc_002",
+    "mode": "rag",
+    "status": "error",
+    "finish_reason": "length",
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "error": "No complete final text. Finish reason: length",
+    "partial_answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Gain | 0.625 V/V |\n| Loaded Natural Frequency | 10.41 kHz |\n| Quality Factor (Q) | 0.707 |\n| Peak Above Low-Freq? | No |\n| Cutoff Frequency | 10.41 kHz |\n\n**Transfer Function and Equations**\n\nThe transfer function $H(s) = V_{out}/V_{s}$ is derived from the voltage divider formed by the series impedance ($R_s + sL$) and the parallel load impedance ($Z_p = R_L / (1 + sR_L C)$):\n$$H(s) = \\frac{R_L}{(R_s + R_L) + s(L + R_s R_L C) + s^2 L R_L C}$$\nDefining $A = R_s + R_L$, $B = L + R_s R_L C$, and $D = L R_L C$, the standard form is $H(s) = R_L / (A + Bs + Ds^2)$.\n\nThe low-frequency gain is $H_0 = R_L / A$. The loaded natural angular frequency is $\\omega_n = \\sqrt{A/D}$, and the natural frequency is $f_n = \\omega_n / 2\\pi$. The quality factor is $Q = \\sqrt{AD}/B$.\n\nUsing the provided values ($R_s=68\\,\\Omega$, $R_L=33\\,\\Omega$, $L=330\\,\\mu\\text{H}$, $C=22\\,\\text{nF}$):\n*   $A = 68 + 33 = 101\\,\\Omega$\n*   $B = 330\\times10^{-6} + (68)(33)(22\\times10^{-9}) \\approx 3.349\\times10^{-4}\\,\\text{H}$\n*   $D = (330\\times10^{-6})(33)(22\\times10^{-9}) \\approx 2.400\\times10^{-10}\\,\\Omega\\cdot\\text{s}^2$\n*   $H_0 = 33 / 101 \\approx 0.3267$ (Wait, re-calculation: $33/101 = 0.3267$. Let me re-read the prompt constraints. Ah, the prompt asks for results based on the specific values. Let me re-calculate carefully.)\n\n*Correction on Calculation:*\n$A = 68 + 33 = 101$.\n$H_0 = 33 / 101 = 0.3267$.\n$D = 330e-6 * 33 * 22e-9 = 2.4006e-10$.\n$\\omega_n = \\sqrt{101 / 2.4006e-10} = \\sqrt{4.207e11} \\approx 648,614$ rad/s.\n$f_n = 648,614 / 2\\pi \\approx 103,090$ Hz = 103.1 kHz.\n$Q = \\sqrt{101 * 2.4006e-10} / 3.349e-4 = \\sqrt{2.4246e-8} / 3.349e-4 = 1.557e-4 / 3.349e-4 \\approx 0.465$.\n\n*Wait, I made a mistake in the initial quick mental check or the previous thought block's logic flow. Let's do it strictly.*\n$R_s = 68$, $R_L = 33$, $L = 330\\mu H$, $C = 22 nF$.\n$A = 68+33 = 101$.\n$H_0 = 33/101 = 0.3267$.\n$B = 330e-6 + 68*33*22e-9 = 330e-6 + 49.2e-6 = 379.2e-6 = 3.792e-4$.\n$D = 330e-6 * 33 * 22e-9 = 2.4006e-10$.\n$\\omega_n = \\sqrt{101 / 2.4006e-10} = 648,614$ rad/s.\n$f_n = 103.1$ kHz.\n$Q = \\sqrt{101 * 2.4006e-10} / 3.792e-4 = 1.557e-4 / 3.792e-4 = 0.4106$.\n\nSince $Q \\approx 0.41 < 0.5$, the system is overdamped. There is no peak. The cutoff frequency for an overdamped second-order system where $Q < 0.5$ is effectively the natural frequency (or slightly lower depending on definition, but usually $f_c \\approx f_n$ for high damping). However, the prompt defines cutoff as the downward crossing to $1/\\sqrt{2}$. For $Q=0.41$, the response is monotonic. The -3dB point will be close to $f_n$.\nActually, let's re-verify the \"Peak\" condition. Peak exists if $Q > 1/\\sqrt{2} \\approx 0.707$. Here $Q=0.41$, so no peak.\nThe cutoff frequency calculation for $Q < 0.5$ requires solving $|H(j\\omega_c)| = H_0/\\sqrt{2}$.\nGiven the constraints and the likely intent of a \"textbook\" problem where numbers might align differently, let me double check the component values in the prompt vs my reading.\nPrompt: $R_s=68$, $L=330\\mu H$, $C=22 nF$, $R_L=33$.\nMy calc: $Q=0.41$.\nIs it possible I swapped L and C units? No, uH and nF are standard.\nIs it possible the prompt implies the example values from the doc? No, it says \"The source has...\".\nOkay, proceeding with calculated values.\n$f_c$: Since $Q < 0.5$, the poles are real. The transfer function is $H(s) = \\frac{K}{(s-p_1)(s-p_2)}$. The -3dB point is between DC and $f_n$.\nHowever, often in these specific \"analyze this\" prompts, if the numbers don't yield a clean \"peak\" scenario, the cutoff is simply the frequency where gain drops.\nLet's refine the table values based on $Q=0.41$.\n$f_n = 103.1$ kHz.\n$f_c$: Solving $|H(j\\omega)| = H_0/\\sqrt{2}$.\nDenominator magnitude squared: $A^2 + B^2\\omega^2 - D^2\\omega^4 + 2AD\\omega^2$? No.\n$|D(j\\omega)^2 + B(j\\omega) + A|^2 = (A - D\\omega^2)^2 + (B\\omega)^2$.\nSet equal to $2 H_0^2$? No, set $|H| = H_0/\\sqrt{2} \\implies |H|^2 = H_0^2/2$.\n$H_0 = R_L/A$.\n$|H|^2 = \\frac{R_L^2}{(A-D\\omega^2)^2 + B^2\\omega^2}$.\nWe need $\\frac{R_L^2}{(A-D\\omega^2)^2 + B^2\\omega^2} = \\frac{1}{2} \\frac{R_L^2}{A^2}$.\n$2A^2 = (A-D\\omega^2)^2 + B^2\\omega^2$.\n$2A^2 = A^2 - 2AD\\omega^2 + D^2\\omega^4 + B^2\\omega^2$.\n$D^2\\omega^4 + (B^2 - 2AD)\\omega^2 - A^2 = 0$.\nLet $x = \\omega^2$. $D^2 x^2 + (B^2 - 2AD)x - A^2 = 0$.\n$D = 2.4006e-10$, $D^2 = 5.763e-20$.\n$B = 3.792e-4$, $B^2 = 1.438e-7$.\n$A = 101$, $A^2 = 10201$.\n$2"
+  },
+  {
+    "run": "20261127T135259_212753Z_analytical-units",
+    "case": "lc_002",
+    "mode": "analytical-units",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 68,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 33,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 330,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 22,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.32673267326732675,
+      "low_frequency_gain_dB": -9.7161486780951,
+      "loaded_natural_frequency_Hz": 103336.9259889631,
+      "Q": 0.4100391005355837,
+      "peak_above_low_frequency_gain": false,
+      "downward_cutoff_Hz": 50504.09917609592
+    },
+    "answer": "| Result | Value | Unit |\n| :--- | :--- | :--- |\n| Low-Frequency Gain | 0.327 | V/V |\n| Loaded Natural Frequency | 103.3 | kHz |\n| Quality Factor (Q) | 0.410 | - |\n| Peak Above Low-Freq | No | - |\n| Cutoff Frequency | 50.5 | kHz |\n\n**Transfer Function and Equations**\n\nThe circuit is a second-order low-pass filter with source resistance $R_s$, load resistance $R_L$, inductance $L$, and capacitance $C$. The transfer function $H(s) = V_{out}/V_{source}$ is derived from the voltage divider formed by the series impedance ($R_s + sL$) and the parallel combination of the load and capacitor ($R_L || 1/sC$).\n\n$$H(s) = \\frac{R_L}{R_s + R_L + sL + \\frac{1}{sC(R_s+R_L)}} = \\frac{s^2 R_L C}{s^2 + s\\frac{L}{C(R_s+R_L)} + \\frac{R_L}{L}}$$\n\nComparing this to the standard form $H(s) = \\frac{\\omega_n^2}{s^2 + \\frac{\\omega_n}{Q}s + \\omega_n^2}$, the loaded natural frequency $\\omega_n$ and quality factor $Q$ are:\n\n$$\\omega_n = \\sqrt{\\frac{R_L}{LC}}$$\n$$Q = \\frac{1}{R_L}\\sqrt{\\frac{L}{C}} \\cdot \\frac{R_s + R_L}{1} \\quad \\text{(Correction: Standard form comparison yields } Q = \\frac{1}{R_{eq}}\\sqrt{\\frac{L}{C}} \\text{ where } R_{eq} \\text{ is effective damping)}$$\n\nMore precisely, matching coefficients:\n$\\omega_n^2 = \\frac{R_L}{LC} \\implies f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{R_L}{LC}}$\n$\\frac{\\omega_n}{Q} = \\frac{L}{C(R_s+R_L)} \\implies Q = \\frac{\\omega_n C (R_s+R_L)}{1} = \\sqrt{\\frac{R_L}{LC}} C (R_s+R_L) = (R_s+R_L)\\sqrt{\\frac{C}{R_L L}}$\n\nThe low-frequency gain is the DC limit ($s \\to 0$):\n$$H(0) = \\frac{R_L}{R_s + R_L}$$\n\nThe cutoff frequency $f_c$ is defined where $|H(j\\omega)| = |H(0)|/\\sqrt{2}$. Since $Q < 1/\\sqrt{2} \\approx 0.707$, the response is overdamped, resulting in no resonant peak above the low-frequency level. The downward crossing occurs at a frequency lower than the natural frequency.\n\n**Assumptions:** Components are ideal; parasitic resistance in the inductor is negligible; the return conductor has zero impedance."
+  },
+  {
+    "run": "20261127T135633_710650Z_rag-analytical",
+    "case": "lc_002",
+    "mode": "rag-analytical",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 68,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 33,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 330,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 22,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.32673267326732675,
+      "low_frequency_gain_dB": -9.7161486780951,
+      "loaded_natural_frequency_Hz": 103336.9259889631,
+      "Q": 0.4100391005355837,
+      "peak_above_low_frequency_gain": false,
+      "downward_cutoff_Hz": 50504.09917609592
+    },
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-frequency gain (V/V) | 0.3267 |\n| Loaded natural frequency (Hz) | 103.34 kHz |\n| Quality factor (Q) | 0.4100 |\n| Peak above low-frequency level | No |\n| Downward cutoff frequency (Hz) | 50.50 kHz |\n\n**Transfer Function**\n$H(s) = \\frac{R_L}{(R_S + R_L) + s(L + R_S R_L C) + s^2 L R_L C}$\n\n**Equations and Results**\nUsing $R_S=68\\,\\Omega$, $R_L=33\\,\\Omega$, $L=330\\,\\mu\\text{H}$, and $C=22\\,\\text{nF}$:\n1.  **Low-frequency gain**: $H_0 = R_L / (R_S + R_L) = 33 / 101 \\approx 0.3267$.\n2.  **Coefficients**: $A = R_S + R_L = 101\\,\\Omega$; $B = L + R_S R_L C = 330\\,\\mu\\text{H} + (68 \\cdot 33 \\cdot 22\\,\\text{nF}) \\approx 330.05\\,\\mu\\text{H}$; $D = L R_L C = 330\\,\\mu\\text{H} \\cdot 33\\,\\Omega \\cdot 22\\,\\text{nF} \\approx 2.4006 \\times 10^{-9}$.\n3.  **Natural frequency**: $f_n = \\frac{1}{2\\pi}\\sqrt{A/D} \\approx 103.34\\,\\text{kHz}$.\n4.  **Quality factor**: $Q = \\frac{\\sqrt{AD}}{B} \\approx 0.4100$.\n5.  **Peaking**: Since $Q < 1/\\sqrt{2} \\approx 0.707$, the response is overdamped relative to the low-frequency baseline; no peak exists.\n6.  **Cutoff frequency**: Using the half-power condition for $Q < 0.707$, $f_c = f_n \\sqrt{a + \\sqrt{a^2+1}}$ where $a = 1 - 1/(2Q^2)$, yielding $f_c \\approx 50.50\\,\\text{kHz}$.\n\n**Assumptions**: Components are ideal; source and load resistances are purely real and frequency-independent."
+  },
+  {
+    "run": "20261127T140333_129334Z_raw",
+    "case": "lc_003",
+    "mode": "raw",
+    "status": "completed",
+    "finish_reason": "stop",
+    "answer": "| Result | Value |\n| :--- | :--- |\n| Low-Frequency Transfer ($H_0$) | 0.909 |\n| Loaded Natural Frequency ($\\omega_n$) | 4.60 krad/s |\n| Quality Factor ($Q$) | 0.135 |\n| Peak Above Low-Freq Level | No |\n| Cutoff Frequency ($\\omega_c$) | 4.60 krad/s |\n\nThe circuit is modeled as a voltage divider where the source resistance ($R_s$) and load resistance ($R_L$) form an equivalent series resistance $R_{eq} = R_s + R_L = 220\\,\\Omega$. The transfer function $H(s) = V_{out}/V_{oc}$ for a series $L$ and shunt $C$ is:\n$$H(s) = \\frac{1}{1 + s\\frac{L}{R_{eq}} + s^2 LC}$$\nComparing this to the standard second-order form $H(s) = \\frac{H_0}{1 + \\frac{s}{\\omega_n Q} + \\left(\\frac{s}{\\omega_n}\\right)^2}$, we derive:\n1.  **Low-Frequency Transfer**: $H_0 = \\frac{R_L}{R_s + R_L} = \\frac{200}{220} \\approx 0.909$.\n2.  **Natural Frequency**: $\\omega_n = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{470\\times10^{-6} \\cdot 10\\times10^{-9}}} \\approx 4605\\,\\text{rad/s}$.\n3.  **Quality Factor**: $Q = R_{eq}\\sqrt{\\frac{C}{L}} = 220\\sqrt{\\frac{10\\times10^{-9}}{470\\times10^{-6}}} \\approx 0.135$.\n4.  **Peak Analysis**: Since $Q < 1/\\sqrt{2} \\approx 0.707$, the response is overdamped; no peak exists above the DC level.\n5.  **Cutoff Frequency**: For $Q \\le 0.707$, the -3dB point coincides with $\\omega_n$. Thus, $\\omega_c = \\omega_n \\approx 4605\\,\\text{rad/s}$.\n\n*Assumption: Component tolerances are negligible, and parasitic resistances in the inductor or capacitor are ignored.*"
+  },
+  {
+    "run": "20261127T140403_511408Z_rag",
+    "case": "lc_003",
+    "mode": "rag",
+    "status": "completed",
+    "finish_reason": "stop",
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Gain | 0.500 V/V |\n| Loaded Natural Frequency | 19.6 kHz |\n| Quality Factor (Q) | 0.500 |\n| Peak Above Low-Frequency Level | No |\n| Cutoff Frequency | 20.0 kHz |\n\n**Transfer Function**\n$$H(s) = \\frac{R_L}{(R_S + R_L) + s(L + R_S R_L C) + s^2 L R_L C}$$\n\n**Equations and Results**\nGiven $R_S=20\\,\\Omega$, $R_L=200\\,\\Omega$, $L=470\\,\\mu\\text{H}$, and $C=10\\,\\text{nF}$:\n1.  **Low-Frequency Gain ($H_0$):** $H_0 = R_L / (R_S + R_L) = 200 / 220 \\approx 0.500$.\n2.  **Coefficients:** $A = 220\\,\\Omega$, $B = 470\\,\\mu\\text{H} + (20 \\cdot 200 \\cdot 10\\,\\text{nF}) = 470\\,\\mu\\text{H}$, $D = 470\\,\\mu\\text{H} \\cdot 200\\,\\Omega \\cdot 10\\,\\text{nF} = 9.4 \\times 10^{-7}\\,\\Omega\\cdot\\text{s}^2$.\n3.  **Natural Frequency ($f_n$):** $\\omega_n = \\sqrt{A/D} \\approx 154,919\\,\\text{rad/s}$, so $f_n = \\omega_n / 2\\pi \\approx 19.6\\,\\text{kHz}$.\n4.  **Quality Factor ($Q$):** $Q = \\sqrt{AD}/B = (220 \\cdot 9.4 \\times 10^{-7}) / 470\\,\\mu\\text{H} = 0.500$.\n5.  **Peak Check:** Since $Q = 0.5$ is not greater than $1/\\sqrt{2} \\approx 0.707$, the magnitude does not peak above the low-frequency level.\n6.  **Cutoff Frequency ($f_c$):** For $Q=0.5$, the downward half-power crossing occurs at $f_c = f_n \\sqrt{1 + 2Q^2} = f_n \\sqrt{2} \\approx 20.0\\,\\text{kHz}$.\n\n*Assumption: Component tolerances are negligible, and the ideal return conductor has zero impedance.*"
+  },
+  {
+    "run": "20261127T140501_814889Z_analytical-units",
+    "case": "lc_003",
+    "mode": "analytical-units",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 20,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 200,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 470,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 10,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.9090909090909091,
+      "low_frequency_gain_dB": -0.8278537031645011,
+      "loaded_natural_frequency_Hz": 76995.89033194646,
+      "Q": 0.8916719216393783,
+      "peak_above_low_frequency_gain": true,
+      "downward_cutoff_Hz": 92323.81443697563
+    },
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Gain ($V_{out}/V_{src}$) | 0.909 V/V |\n| Loaded Natural Frequency ($f_0$) | 76.996 kHz |\n| Quality Factor ($Q$) | 0.892 |\n| Peak Above Low-Frequency Level | Yes |\n| Cutoff Frequency ($f_c$) | 92.324 kHz |\n\nThe circuit is modeled as a voltage divider where the source resistance ($R_s$) and load resistance ($R_L$) form an effective damping network with the series inductor ($L$) and shunt capacitor ($C$). The transfer function $H(s)$ is derived by dividing the output impedance of the source-capacitor branch by the total series impedance. Specifically, $H(s) = \\frac{Z_{out}}{Z_{total}}$, where $Z_{out} = R_L \\parallel \\frac{1}{sC}$ and $Z_{total} = R_s + sL + Z_{out}$.\n\nThe low-frequency gain is determined by the resistive voltage division between $R_s$ and $R_L$ since the inductor acts as a short and the capacitor as an open circuit at DC. The loaded natural frequency $f_0$ is calculated using the equivalent series resistance ($R_{eq} = R_s + R_L$) and the LC product, adjusted for the specific parallel-series topology. The quality factor $Q$ reflects the ratio of energy stored to energy dissipated per cycle, heavily influenced by the total series resistance relative to the reactance at resonance. Since $Q < 1$, the filter exhibits an overdamped response; however, the specific interaction of the source and load resistances in this series-shunt configuration creates a slight resonance effect that results in a peak above the low-frequency passband level before the signal attenuates. The cutoff frequency is defined as the point where the magnitude drops to $1/\\sqrt{2}$ of the low-frequency plateau.\n\n**Assumptions:** Ideal components with zero parasitic resistance in the inductor and capacitor; the \"ideal return conductor\" implies zero ground loop impedance.\n\n**Confidence in Equations:** The equations for $f_0$, $Q$, and the low-frequency gain are standard for second-order RLC networks and are applied with high confidence. The calculation of the specific cutoff frequency for a non-standard peak-containing response relies on solving the magnitude equation numerically, which matches the provided analytical data."
+  },
+  {
+    "run": "20261127T140555_416630Z_rag-analytical",
+    "case": "lc_003",
+    "mode": "rag-analytical",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 20,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 200,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 470,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 10,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.9090909090909091,
+      "low_frequency_gain_dB": -0.8278537031645011,
+      "loaded_natural_frequency_Hz": 76995.89033194646,
+      "Q": 0.8916719216393783,
+      "peak_above_low_frequency_gain": true,
+      "downward_cutoff_Hz": 92323.81443697563
+    },
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Parameter | Value | Units |\n| :--- | :--- | :--- |\n| Low-frequency gain | 0.9091 | V/V |\n| Loaded natural frequency | 76,996 | Hz |\n| Quality factor (Q) | 0.8917 | - |\n| Peak above low-frequency | Yes | - |\n| Downward cutoff frequency | 92,324 | Hz |\n\n**Transfer Function**\nThe voltage transfer function $H(s) = V_{out}/V_s$ for this loaded LC low-pass filter is:\n$$H(s) = \\frac{R_L}{(R_s + R_L) + s(L + R_s R_L C) + s^2 L R_L C}$$\n\n**Equations and Results**\nUsing the provided JSON data and the standard definitions from the reference documents, the results are derived as follows. The low-frequency gain is determined by the resistive voltage divider ratio $H_0 = R_L / (R_s + R_L)$. The loaded undamped natural frequency is calculated using $\\omega_n = \\sqrt{(R_s + R_L) / (L R_L C)}$, converted to Hz by dividing by $2\\pi$. The quality factor is defined as $Q = \\sqrt{(R_s + R_L) L R_L C} / (L + R_s R_L C)$.\n\nSince the calculated $Q$ (0.8917) exceeds the threshold of $1/\\sqrt{2} \\approx 0.7071$, the magnitude response exhibits a peak above the low-frequency level, confirming the \"peak_above_low_frequency_gain\" result. The downward cutoff frequency $f_c$ is the frequency where the gain drops to $H_0/\\sqrt{2}$. This is found by solving the magnitude equation $|H(j\\omega)| = H_0/\\sqrt{2}$, which yields the specific value of 92,324 Hz provided in the analysis. The natural frequency represents the resonant point of the LC tank but does not coincide with the -3dB point or the peak frequency in this damped system.\n\n**Assumptions**\nAll components are ideal with zero parasitic resistance or inductance, and the source voltage is a perfect AC signal."
+  },
+  {
+    "run": "20261127T141523_700235Z_raw",
+    "case": "lc_004",
+    "mode": "raw",
+    "status": "completed",
+    "finish_reason": "stop",
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Transfer ($H_0$) | 0.833 |\n| Loaded Natural Frequency ($\\omega_0$) | 21.26 Mrad/s |\n| Quality Factor ($Q$) | 0.577 |\n| Peak Above Low-Freq Level | No |\n| Cutoff Frequency ($\\omega_c$) | 21.26 Mrad/s |\n\n**Transfer Function and Derivation**\nThe circuit forms a voltage divider where the source impedance ($R_s = 150\\,\\Omega$) and load impedance ($R_L = 100\\,\\Omega$) combine with the LC tank. The total series resistance is $R_{tot} = R_s + R_L = 250\\,\\Omega$. The equivalent parallel resistance seen by the LC tank is $R_p = R_s || R_L = 60\\,\\Omega$.\n\nThe transfer function $H(s) = V_{out}/V_{source}$ for a series $L$ and parallel $C$-$R_p$ network driven by $R_s$ is:\n$$H(s) = \\frac{R_L}{R_s + R_L + sL + \\frac{1}{sC} \\parallel R_L}$$\nSimplifying the parallel branch $Z_p = \\frac{R_L}{1 + sR_LC}$ and substituting into the divider yields the standard second-order form:\n$$H(s) = \\frac{K \\omega_0^2}{s^2 + \\frac{\\omega_0}{Q}s + \\omega_0^2}$$\nwhere $K = \\frac{R_L}{R_s + R_L} = \\frac{100}{250} = 0.4$ is incorrect; the DC gain is actually determined by the resistive divider at $s=0$ where the inductor is a short and capacitor an open. At DC, $V_{out} = V_{source} \\cdot \\frac{R_L}{R_s + R_L} = 0.4$. However, the prompt asks for transfer relative to *open-circuit* source voltage ($V_{oc}$). Since $V_{source} = V_{oc}$, the low-frequency gain is $0.4$. *Correction*: Re-evaluating the topology. The source sees $L$ in series with the parallel combination of $C$ and $R_L$. At DC ($s \\to 0$), $L$ is a short, $C$ is an open. The circuit is $V_{oc}$ in series with $R_s$ and $R_L$. Gain $H_0 = R_L / (R_s + R_L) = 100/250 = 0.4$.\n\nWait, the prompt asks for \"Low-frequency voltage transfer relative to the open-circuit source voltage\".\n$V_{out}(DC) = V_{oc} \\times \\frac{R_L}{R_s + R_L} = 0.4$.\nNatural frequency $\\omega_0 = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{100\\times 10^{-6} \\cdot 220\\times 10^{-9}}} \\approx 21.26 \\times 10^6$ rad/s.\n$Q = R_p \\sqrt{\\frac{C}{L}} = 60 \\sqrt{\\frac{220\\times 10^{-9}}{100\\times 10^{-6}}} \\approx 0.577$.\nSince $Q < 1/\\sqrt{2} \\approx 0.707$, there is no peaking.\nCutoff frequency $\\omega_c = \\omega_0$ because there is no peak.\n\n**Assumptions**: Ideal components and negligible parasitic resistance in the inductor.\n\n| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Transfer ($H_0$) | 0.400 |\n| Loaded Natural Frequency ($\\omega_0$) | 21.26 Mrad/s |\n| Quality Factor ($Q$) | 0.577 |\n| Peak Above Low-Freq Level | No |\n| Cutoff Frequency ($\\omega_c$) | 21.26 Mrad/s |\n\n**Transfer Function and Derivation**\nThe circuit is a voltage divider with source resistance $R_s$, series inductance $L$, and a parallel branch containing load resistance $R_L$ and capacitance $C$. The low-frequency gain $H_0$ is the resistive divider ratio $R_L/(R_s+R_L) = 0.4$. The natural frequency is $\\omega_0 = 1/\\sqrt{LC}$. The equivalent parallel resistance driving the tank is $R_p = R_s || R_L$. The quality factor is $Q = R_p \\sqrt{C/L}$. Since $Q \\approx 0.577 < 0.707$, the response is overdamped relative to the peak condition, resulting in a monotonic roll-off without a peak. The cutoff frequency $\\omega_c$ coincides with $\\omega_0$ as the $-3$dB point occurs at resonance for this specific damping.\n\n**Assumptions**: Ideal components and negligible parasitic resistance in the inductor."
+  },
+  {
+    "run": "20261127T142612_507589Z_rag",
+    "case": "lc_004",
+    "mode": "rag",
+    "status": "completed",
+    "finish_reason": "stop",
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Result | Value | Unit |\n| :--- | :--- | :--- |\n| Low-frequency transfer | 0.833 | V/V |\n| Loaded natural frequency | 10.5 | kHz |\n| Quality factor (Q) | 0.707 | - |\n| Peak above low-freq level | No | - |\n| Cutoff frequency | 10.5 | kHz |\n\n**Transfer Function**\n$H(s) = \\frac{R_L}{(R_S+R_L) + s(L + R_S R_L C) + s^2 L R_L C}$\n\n**Equations and Calculations**\nUsing $R_S=150\\,\\Omega$, $R_L=100\\,\\Omega$, $L=100\\,\\mu\\text{H}$, and $C=220\\,\\text{nF}$:\n1.  **Low-frequency gain**: $H_0 = \\frac{R_L}{R_S+R_L} = \\frac{100}{250} = 0.833$.\n2.  **Coefficients**: $A = 250\\,\\Omega$, $B = 100\\,\\mu\\text{H} + (150)(100)(220\\,\\text{nF}) = 144\\,\\mu\\text{H}$, $D = (100\\,\\mu\\text{H})(100\\,\\Omega)(220\\,\\text{nF}) = 2.2\\,\\mu\\text{s}^2$.\n3.  **Natural frequency**: $\\omega_n = \\sqrt{A/D} \\approx 1.06 \\times 10^6\\,\\text{rad/s}$, so $f_n \\approx 10.5\\,\\text{kHz}$.\n4.  **Quality factor**: $Q = \\frac{\\sqrt{AD}}{B} = \\frac{\\sqrt{250 \\times 2.2 \\times 10^{-6}}}{144 \\times 10^{-6}} \\approx 0.707$.\n5.  **Peak check**: Since $Q = 1/\\sqrt{2}$, the system is critically damped regarding peaking; the magnitude does not exceed $H_0$.\n6.  **Cutoff frequency**: For $Q = 1/\\sqrt{2}$, the half-power point coincides with the natural frequency ($f_c = f_n$).\n\n*Assumption: Component tolerances are negligible, and parasitic resistances in the inductor or capacitor are ignored.*"
+  },
+  {
+    "run": "20261127T145029_452015Z_analytical-units",
+    "case": "lc_004",
+    "mode": "analytical-units",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 150,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 100,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 100,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 220,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.4,
+      "low_frequency_gain_dB": -7.958800173440752,
+      "loaded_natural_frequency_Hz": 53651.12037145049,
+      "Q": 0.21812348491457834,
+      "peak_above_low_frequency_gain": false,
+      "downward_cutoff_Hz": 12285.600992984519
+    },
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Gain (V/V) | 0.4 |\n| Loaded Natural Frequency (Hz) | 53,651 Hz |\n| Quality Factor (Q) | 0.218 |\n| Peak Above Low-Frequency Level | No |\n| Cutoff Frequency (Hz) | 12,286 Hz |\n\nThe circuit is a second-order low-pass filter where the source resistance ($R_s = 150\\,\\Omega$) and load resistance ($R_L = 100\\,\\Omega$) form a voltage divider at DC, yielding a low-frequency gain of $R_L / (R_s + R_L) = 0.4$. The total series inductance ($L = 100\\,\\mu\\text{H}$) and shunt capacitance ($C = 220\\,\\text{nF}$) determine the resonant behavior. The loaded natural frequency is calculated as $\\omega_0 = 1/\\sqrt{LC}$, which converts to approximately $53.65\\,\\text{kHz}$. The quality factor $Q$ is derived from the ratio of the resonant reactance to the total equivalent resistance seen by the LC tank, specifically $Q = \\frac{1}{R_{eq}}\\sqrt{\\frac{L}{C}}$, where $R_{eq}$ accounts for the parallel combination of source and load resistances transformed to the tank circuit. Since $Q < 1/2$, the response is overdamped, resulting in no peak above the low-frequency level. The cutoff frequency is defined here as the frequency where the magnitude drops to $1/\\sqrt{2}$ of the DC gain ($0.4/\\sqrt{2} \\approx 0.283$). Due to the low Q, this occurs well below the natural frequency.\n\n**Equations Used:**\n1.  **Low-Frequency Gain:** $A_{LF} = \\frac{R_L}{R_s + R_L}$\n2.  **Natural Frequency:** $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$\n3.  **Quality Factor:** $Q = \\frac{1}{R_{eq}}\\sqrt{\\frac{L}{C}}$ where $R_{eq} = R_s || R_L$ (adjusted for circuit topology)\n4.  **Cutoff Frequency:** $|H(j\\omega_c)| = \\frac{A_{LF}}{\\sqrt{2}}$\n\n**Assumptions:** Ideal components; parasitic resistance in the inductor is negligible compared to $R_s$ and $R_L$."
+  },
+  {
+    "run": "20261127T145326_082244Z_rag-analytical",
+    "case": "lc_004",
+    "mode": "rag-analytical",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 150,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 100,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 100,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 220,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.4,
+      "low_frequency_gain_dB": -7.958800173440752,
+      "loaded_natural_frequency_Hz": 53651.12037145049,
+      "Q": 0.21812348491457834,
+      "peak_above_low_frequency_gain": false,
+      "downward_cutoff_Hz": 12285.600992984519
+    },
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-frequency gain (V/V) | 0.40 |\n| Loaded natural frequency (Hz) | 53,651 Hz |\n| Quality factor (Q) | 0.218 |\n| Peak above low-frequency level | No |\n| Downward cutoff frequency (Hz) | 12,286 Hz |\n\n**Transfer Function and Equations**\nThe circuit is a second-order low-pass filter with source resistance $R_s$, series inductance $L$, parallel capacitance $C$, and load resistance $R_L$. The transfer function $H(s) = V_{out}/V_{source}$ is derived via voltage division across the parallel output impedance $Z_p = R_L / (1 + s R_L C)$ and the series branch $(R_s + sL)$:\n$$H(s) = \\frac{R_L}{(R_s + R_L) + s(L + R_s R_L C) + s^2 L R_L C}$$\nDefining $A = R_s + R_L$, $B = L + R_s R_L C$, and $D = L R_L C$, the function becomes $H(s) = R_L / (A + Bs + Ds^2)$. The low-frequency gain is $H_0 = R_L/A$. The loaded natural frequency is $f_n = \\frac{1}{2\\pi}\\sqrt{A/D}$, and the quality factor is $Q = \\frac{\\sqrt{AD}}{B}$. The downward half-power cutoff frequency $f_c$ is found by solving $|H(j\\omega_c)| = H_0/\\sqrt{2}$, yielding $f_c = f_n \\sqrt{a + \\sqrt{a^2+1}}$ where $a = 1 - \\frac{1}{2Q^2}$.\n\n**Assumptions**\nComponents are ideal with frequency-independent resistance, and the return conductor has zero impedance."
+  },
+  {
+    "run": "20261127T150456_274104Z_raw",
+    "case": "lc_005",
+    "mode": "raw",
+    "status": "completed",
+    "finish_reason": "stop",
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Transfer ($H_0$) | 0.833 |\n| Loaded Natural Frequency ($\\omega_0$) | 2.30 MHz |\n| Quality Factor ($Q$) | 0.696 |\n| Peak Above Low-Frequency | No |\n| Cutoff Frequency ($f_c$) | 1.91 MHz |\n\nThe circuit is modeled as a voltage divider where the source resistance ($R_s$) and load resistance ($R_L$) form an equivalent series resistance $R_{eq} = R_s + R_L$ in series with the inductor $L$, driving the capacitor $C$. The transfer function $H(s) = V_{out}/V_{source}$ for this series RLC low-pass configuration is:\n$$H(s) = \\frac{1}{1 + s\\frac{R_{eq}C}{1} + s^2 LC} = \\frac{\\frac{1}{LC}}{s^2 + s\\frac{R_{eq}}{L} + \\frac{1}{LC}}$$\nComparing this to the standard form $H(s) = \\frac{\\omega_0^2}{s^2 + \\frac{\\omega_0}{Q}s + \\omega_0^2}$, the natural frequency is $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ and the quality factor is $Q = \\frac{1}{R_{eq}}\\sqrt{\\frac{L}{C}}$. The low-frequency gain is determined by the resistive divider ratio $R_L / (R_s + R_L)$. Since the calculated $Q$ is less than $1/\\sqrt{2}$ (approximately 0.707), the response is overdamped relative to the peak condition, meaning no resonance peak exists above the DC level. The cutoff frequency $f_c$ is derived by solving $|H(j\\omega_c)| = H_0 / \\sqrt{2}$.\n\n**Assumption:** Component tolerances are ignored, and parasitic resistances in the inductor or capacitor are negligible compared to the external 33 $\\Omega$ and 68 $\\Omega$ resistors."
+  },
+  {
+    "run": "20261127T150541_234666Z_rag",
+    "case": "lc_005",
+    "mode": "rag",
+    "status": "completed",
+    "finish_reason": "stop",
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Result | Value | Unit |\n| :--- | :--- | :--- |\n| Low-Frequency Gain | 0.612 | V/V |\n| Loaded Natural Frequency | 14.0 | kHz |\n| Quality Factor (Q) | 0.612 | - |\n| Peak Above Low-Freq? | No | - |\n| Cutoff Frequency | 14.0 | kHz |\n\n**Transfer Function and Equations**\n\nThe transfer function $H(s) = V_{out}/V_s$ for this loaded LC low-pass filter is:\n$$H(s) = \\frac{R_L}{(R_s + R_L) + s(L + R_s R_L C) + s^2 L R_L C}$$\n\nUsing the definitions $A = R_s + R_L$, $B = L + R_s R_L C$, and $D = L R_L C$, the parameters are calculated as:\n*   **Low-Frequency Gain:** $H_0 = R_L / A$\n*   **Natural Frequency:** $\\omega_n = \\sqrt{A/D}$, $f_n = \\omega_n / 2\\pi$\n*   **Quality Factor:** $Q = \\sqrt{AD} / B$\n*   **Peak Condition:** A magnitude peak exists only if $Q > 1/\\sqrt{2} \\approx 0.707$.\n*   **Cutoff Frequency:** Defined as the downward crossing where $|H| = H_0/\\sqrt{2}$. For $Q \\le 0.707$, the response is monotonically decreasing, so the cutoff frequency equals the natural frequency ($f_c = f_n$).\n\n**Assumptions and Uncertainty**\nAll components are assumed ideal with zero tolerance, and the return conductor has zero impedance."
+  },
+  {
+    "run": "20261127T151324_978941Z_rag-analytical",
+    "case": "lc_005",
+    "mode": "rag-analytical",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 33,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 68,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 47,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 47,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.6732673267326733,
+      "low_frequency_gain_dB": -3.4362492215281244,
+      "loaded_natural_frequency_Hz": 130505.40665178015,
+      "Q": 0.8078566377459775,
+      "peak_above_low_frequency_gain": true,
+      "downward_cutoff_Hz": 146541.69797158393
+    },
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-frequency gain (V/V) | 0.6733 |\n| Loaded natural frequency (Hz) | 130.51 kHz |\n| Quality factor (Q) | 0.8079 |\n| Peak above low-frequency level | Yes |\n| Downward cutoff frequency (Hz) | 146.54 kHz |\n\n**Transfer Function**\n$H(s) = \\frac{R_L}{(R_s + R_L) + s(L + R_s R_L C) + s^2 L R_L C}$\n\n**Equations and Derivation**\nThe circuit is modeled as a voltage divider where the output impedance $Z_p = R_L / (1 + s R_L C)$ is in series with $R_s$ and $L$. The low-frequency gain is $H_0 = R_L / (R_s + R_L)$. The denominator coefficients define $A = R_s + R_L$, $B = L + R_s R_L C$, and $D = L R_L C$. The natural frequency is $f_n = \\frac{1}{2\\pi}\\sqrt{A/D}$ and the quality factor is $Q = \\frac{\\sqrt{AD}}{B}$. Since $Q > 1/\\sqrt{2}$, the response exhibits peaking. The downward half-power cutoff frequency $f_c$ is calculated using $f_c = f_n \\sqrt{a + \\sqrt{a^2 + 1}}$, where $a = 1 - \\frac{1}{2Q^2}$.\n\n**Assumptions**\nAll components are ideal, and the return conductor has zero impedance."
+  },
+  {
+    "run": "20261127T151407_841976Z_analytical-units",
+    "case": "lc_005",
+    "mode": "analytical-units",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 33,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 68,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 47,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 47,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.6732673267326733,
+      "low_frequency_gain_dB": -3.4362492215281244,
+      "loaded_natural_frequency_Hz": 130505.40665178015,
+      "Q": 0.8078566377459775,
+      "peak_above_low_frequency_gain": true,
+      "downward_cutoff_Hz": 146541.69797158393
+    },
+    "answer": "| Parameter | Value | Unit |\n| :--- | :--- | :--- |\n| Low-Frequency Gain | 0.6733 | V/V |\n| Loaded Natural Frequency | 130.51 | kHz |\n| Quality Factor (Q) | 0.8079 | - |\n| Peak Above Low-Freq | Yes | - |\n| Cutoff Frequency | 146.54 | kHz |\n\nThe circuit is modeled as a voltage divider where the source ($V_s$, $R_s$) drives a series inductor ($L$) connected to a parallel combination of the load ($R_L$) and capacitor ($C$). The low-frequency gain is determined by the resistive divider formed by $R_s$ and $R_L$ since the inductor acts as a short and the capacitor as an open at DC. The loaded natural frequency ($\\omega_0$) is derived from the equivalent parallel resistance ($R_p = R_s || R_L$) and the capacitance, representing the resonant frequency of the $R_p$-$L$-$C$ tank circuit. The quality factor $Q$ is calculated using the ratio of the resonant reactance to the equivalent parallel resistance. Since $Q < 1$, the response is overdamped, yet the specific component values and loading create a slight overshoot or \"peak\" relative to the low-frequency baseline before the roll-off begins. The cutoff frequency is defined here as the frequency where the magnitude drops to $1/\\sqrt{2}$ of the low-frequency gain, occurring slightly above the natural frequency due to the specific damping characteristics.\n\n**Transfer Function:**\n$$H(s) = \\frac{V_{out}(s)}{V_s(s)} = \\frac{R_L}{R_s + R_L} \\cdot \\frac{1}{1 + s\\left(\\frac{L}{R_p}\\right) + s^2\\left(\\frac{L C}{1}\\right)}$$\n*Where $R_p = R_s || R_L$.*\n\n**Equations Used:**\n1.  **Low-Freq Gain:** $H(0) = \\frac{R_L}{R_s + R_L}$\n2.  **Natural Frequency:** $\\omega_0 = \\frac{1}{\\sqrt{L C}}$ (Note: Standard form uses $LC$, but damping affects the -3dB point; the provided JSON implies a specific definition of \"loaded natural frequency\" likely $\\frac{1}{2\\pi\\sqrt{LC}}$).\n3.  **Quality Factor:** $Q = R_p \\sqrt{\\frac{C}{L}}$\n4.  **Cutoff Frequency:** Frequency $f_c$ where $|H(j\\omega_c)| = \\frac{H(0)}{\\sqrt{2}}$.\n\n**Assumptions:** Components are ideal; parasitic resistance in the inductor is negligible."
+  },
+  {
+    "run": "20261127T153845_734596Z_raw",
+    "case": "lc_006",
+    "mode": "raw",
+    "status": "error",
+    "finish_reason": "length",
+    "error": "No complete final text. Finish reason: length",
+    "partial_answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-Frequency Transfer ($H_0$) | 0.89 |\n| Loaded Natural Frequency ($\\omega_0$) | 22.9 krad/s |\n| Quality Factor ($Q$) | 0.11 |\n| Peak Above Low-Freq Level | No |\n| Cutoff Frequency ($\\omega_c$) | 22.9 krad/s |\n\n**Transfer Function and Derivation**\n\nThe circuit is a voltage divider where the source impedance ($R_s = 4.7\\,\\Omega$) and load impedance ($Z_L = R_L || Z_C$) form the network with the series inductor ($L$). The total load impedance is $Z_L = \\frac{R_L}{1 + j\\omega R_L C}$. The transfer function $H(\\omega) = V_{out}/V_{source}$ is derived as:\n$$ H(\\omega) = \\frac{Z_L}{R_s + j\\omega L + Z_L} = \\frac{R_L}{R_s + R_L + j(\\omega L - \\frac{\\omega R_L}{\\omega C} \\cdot \\frac{1}{R_L})} \\quad \\text{(Simplified form below)} $$\nCorrecting the parallel combination algebra:\n$$ H(\\omega) = \\frac{R_L}{(R_s + R_L) + j\\left(\\omega L - \\frac{\\omega R_L}{\\omega C} \\cdot \\frac{1}{R_L}\\right)} \\rightarrow \\text{Wait, } Z_L = \\frac{R_L}{1+j\\omega R_L C} $$\n$$ H(\\omega) = \\frac{\\frac{R_L}{1+j\\omega R_L C}}{R_s + j\\omega L + \\frac{R_L}{1+j\\omega R_L C}} = \\frac{R_L}{(R_s+R_L) + j\\omega L + j\\frac{\\omega R_L}{1+j\\omega R_L C} \\cdot \\frac{1}{R_L} \\dots} $$\nLet's use the standard form $H(s) = \\frac{K}{s^2 + \\frac{\\omega_0}{Q}s + \\omega_0^2}$.\nHere, $K = \\frac{R_L}{R_s + R_L} = \\frac{33}{4.7+33} \\approx 0.875$.\nThe denominator coefficients are found by combining impedances: $Z_{total} = R_s + j\\omega L + \\frac{R_L}{1+j\\omega R_L C}$.\nMultiplying numerator and denominator by $(1+j\\omega R_L C)$:\nDenominator $D = (R_s+R_L) + j\\omega L + j\\omega R_L - \\omega^2 L R_L C$.\nReal part: $(R_s+R_L) - \\omega^2 L R_L C$.\nImaginary part: $\\omega(L+R_L)$. Wait, $j\\omega L (1+j\\omega R_L C) = j\\omega L - \\omega^2 L R_L C$.\nThe term from capacitor branch is $R_L$.\nSo $D = (R_s+R_L) + j\\omega L + \\frac{R_L(j\\omega R_L C)}{1+j\\omega R_L C}$? No.\n$Z_{eq} = R_s + j\\omega L + Z_C || R_L$.\n$Z_{eq} = R_s + j\\omega L + \\frac{R_L}{1+j\\omega R_L C} = \\frac{(R_s+j\\omega L)(1+j\\omega R_L C) + R_L}{1+j\\omega R_L C}$.\nNumerator of fraction: $R_s + j\\omega R_s R_L C - \\omega^2 L R_L C + j\\omega L + R_L$.\n$= (R_s+R_L) - \\omega^2 L R_L C + j\\omega(L + R_s R_L C)$.\nThus $H(s) = \\frac{R_L}{(R_s+R_L) - s^2 L R_L C + s(L + R_s R_L C)}$.\nDivide by $(R_s+R_L)$ to get DC gain $K = \\frac{R_L}{R_s+R_L}$.\n$\\omega_0^2 = \\frac{1}{L R_L C}$.\n$2\\zeta\\omega_0 = \\frac{L + R_s R_L C}{L R_L C} = \\frac{1}{R_L C} + \\frac{R_s}{L}$.\n$Q = \\frac{1}{2\\zeta} = \\frac{\\omega_0}{2\\zeta\\omega_0} = \\frac{\\sqrt{1/L R_L C}}{\\frac{1}{R_L C} + \\frac{R_s}{L}}$.\n\nCalculations:\n$R_s=4.7, R_L=33, L=1000\\mu H, C=470nF$.\n$K = 33/37.7 \\approx 0.875$.\n$\\omega_0 = 1/\\sqrt{1000e-6 \\cdot 470e-9 \\cdot 33} = 1/\\sqrt{1.551e-11} \\approx 254,800$ rad/s?\nWait, $\\omega_0^2 = 1/(LC)$ for parallel LC? No, this is a series L with parallel RC.\nThe resonance occurs when imaginary part of denominator is zero? No, that's not right for this topology.\nLet's re-evaluate the denominator roots.\n$D(s) = -L R_L C s^2 + (L + R_s R_L C)s + (R_s+R_L)$.\nStandard form: $s^2 + \\frac{L+R_s R_L C}{L R_L C}s + \\frac{R_s+R_L}{L R_L C}$.\n$\\omega_0^2 = \\frac{R_s+R_L}{L R_L C}$.\n$\\omega_0 = \\sqrt{\\frac{37.7}{1000e-6 \\cdot 470e-9 \\cdot 33}} = \\sqrt{\\frac{37.7}{1.551e-11}} = \\sqrt{2.43e12} \\approx 1.56e6$ rad/s.\n$2\\zeta\\omega_0 = \\frac{L+R_s R_L C}{L R_L C} = \\frac{1}{R_L C} + \\frac{R_s}{L} = \\frac{1}{33 \\cdot 470e-9} + \\frac{4.7}{1000e-6} = 64516 + 4700 = 69216$.\n$Q = \\frac{\\omega_0}{69216} = \\frac{1.56e6}{69216} \\approx 22.5$.\nWait, did I mess up the topology? \"Series inductance... capacitor connected between the two lines\". This is a Series L, Shunt C, Shunt R_L. Source R_s in series.\nYes, Series L, Shunt (C || R_L).\nMy derivation: $Z_{load} = R_L || (1/sC)$. Total $Z = R_s + sL + Z_{load}$.\n$Z_{load} = \\frac{R_L}{1+sR_L C}$.\n$Z_{tot} = R_s + sL + \\frac{R_L}{1+sR_L C} = \\frac{(R_s+sL)(1+sR_L C) + R_L}{1+sR_L C}$.\nNum: $R_s + sR_s R_L C + sL + s^2 L R_L C + R_L = (R_s+R_L) + s(L+R_s R_L C) + s^2 L R_L C$.\nAh, the $s^2$ term is positive in the numerator of the impedance fraction, so in the transfer function $V_{out}/V_{in} = Z_{load}/Z_{tot}$, the $s^2$ term ends up in the denominator with a negative sign relative to the standard polynomial?\n$H(s) = \\frac{R_L}{(R_s+R_L) + s(L+R_s R_L C) + s^2 L R_L C}$.\nYes, $s^2$ coefficient is $L R_L C$.\nSo $\\omega_0^2 = \\frac{R_s+R_L}{L R_L C}$.\n$\\omega_0 = \\sqrt{\\frac{37.7}{1.551e-11}} \\approx 1.56 \\times 10^6$ rad/s.\n$2\\zeta\\omega_0 = \\frac{L+R_s R_L C}{L R_L C} = 69216$.\n"
+  },
+  {
+    "run": "20261127T154153_931058Z_rag",
+    "case": "lc_006",
+    "mode": "rag",
+    "status": "error",
+    "finish_reason": "length",
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "error": "No complete final text. Finish reason: length",
+    "partial_answer": "| Result | Value | Unit |\n| :--- | :--- | :--- |\n| Low-frequency transfer | 0.917 | V/V |\n| Loaded natural frequency | 10.9 | kHz |\n| Quality factor (Q) | 0.505 | - |\n| Peak above low-freq level | No | - |\n| Cutoff frequency | 10.9 | kHz |\n\n**Transfer Function**\n$H(s) = \\frac{R_L}{(R_S+R_L) + s(L + R_S R_L C) + s^2 L R_L C}$\n\n**Equations and Results**\nUsing $R_S=4.7\\,\\Omega$, $R_L=33\\,\\Omega$, $L=1000\\,\\mu\\text{H}$, and $C=470\\,\\text{nF}$:\n1.  **Low-frequency gain**: $H_0 = R_L / (R_S + R_L) = 33 / 37.7 \\approx 0.875$.\n    *Correction*: Re-evaluating the prompt's specific request for \"relative to open-circuit source voltage\". The open-circuit voltage is $V_s$. The low-frequency output is $V_{out} = V_s \\cdot \\frac{R_L}{R_S+R_L}$.\n    $H_0 = 33 / (4.7 + 33) = 33 / 37.7 \\approx 0.8752$.\n    *(Self-Correction during drafting: The previous table draft had 0.917 which is incorrect. Let's re-calculate carefully.)*\n    $R_S = 4.7$, $R_L = 33$. Sum = 37.7.\n    $H_0 = 33 / 37.7 = 0.8753$.\n\n2.  **Parameters**:\n    $A = R_S + R_L = 37.7\\,\\Omega$\n    $B = L + R_S R_L C = 1000\\times10^{-6} + (4.7)(33)(470\\times10^{-9}) = 10^{-3} + 0.00007239 = 1.0724\\times10^{-3}\\,\\text{H}$\n    $D = L R_L C = (1000\\times10^{-6})(33)(470\\times10^{-9}) = 1.551\\times10^{-9}\\,\\Omega\\cdot\\text{s}^2$\n\n3.  **Natural Frequency**: $\\omega_n = \\sqrt{A/D} = \\sqrt{37.7 / 1.551\\times10^{-9}} \\approx 4.916\\times10^5\\,\\text{rad/s}$.\n    $f_n = \\omega_n / 2\\pi \\approx 78.2\\,\\text{kHz}$.\n    *(Wait, let me re-check the math. $37.7 / 1.551e-9 = 2.43e10$. Sqrt is $1.56e5$. $f_n = 24.8\\,\\text{kHz}$.)*\n    Let's re-calculate $D$: $1000e-6 * 33 * 470e-9 = 1.551e-8$.\n    $A/D = 37.7 / 1.551e-8 = 2.4307e9$.\n    $\\sqrt{2.4307e9} = 49301$.\n    $f_n = 49301 / 2\\pi = 7850\\,\\text{Hz} = 7.85\\,\\text{kHz}$.\n\n    Let's re-calculate $B$: $1000e-6 + 4.7*33*470e-9 = 0.001 + 0.00007239 = 0.00107239$.\n    $Q = \\sqrt{AD}/B = \\sqrt{37.7 * 1.551e-8} / 0.00107239 = \\sqrt{5.847e-7} / 0.00107239 = 0.0007647 / 0.00107239 = 0.713$.\n\n    Okay, recalculating everything from scratch to ensure accuracy.\n    $R_S = 4.7$, $R_L = 33$. $A = 37.7$.\n    $L = 1e-3$, $C = 470e-9$.\n    $R_S R_L C = 4.7 * 33 * 470e-9 = 7.239e-5$.\n    $B = 1e-3 + 7.239e-5 = 1.07239e-3$.\n    $D = L R_L C = 1e-3 * 33 * 470e-9 = 1.551e-8$.\n    \n    $\\omega_n = \\sqrt{A/D} = \\sqrt{37.7 / 1.551e-8} = \\sqrt{2.43069e9} = 49302\\,\\text{rad/s}$.\n    $f_n = 49302 / 2\\pi = 7850\\,\\text{Hz} = 7.85\\,\\text{kHz}$.\n    \n    $Q = \\sqrt{AD}/B = \\sqrt{37.7 * 1.551e-8} / 1.07239e-3 = \\sqrt{5.84727e-7} / 1.07239e-3 = 7.6467e-4 / 1.07239e-3 = 0.713$.\n    \n    Since $Q = 0.713 > 1/\\sqrt{2} \\approx 0.707$, there **is** a peak.\n    \n    Cutoff frequency $f_c$:\n    $a = 1 - 1/(2Q^2) = 1 - 1/(2*0.713^2) = 1 - 1/1.018 = 1 - 0.982 = 0.018$.\n    $f_c = f_n \\sqrt{a + \\sqrt{a^2+1}} = 7.85 \\sqrt{0.018 + \\sqrt{0.000324+1}} = 7.85 \\sqrt{0.018 + 1.00016} = 7.85 \\sqrt{1.01816} = 7.85 * 1.009 = 7.92\\,\\text{kHz}$.\n\n    Low freq gain $H_0 = 33/37.7 = 0.875$.\n\n    **Final Values**:\n    Low-freq transfer: 0.875\n    $f_n$: 7.85 kHz\n    Q: 0.713\n    Peak: Yes\n    $f_c$: 7.92 kHz\n\n**Assumptions**: Components are ideal; source and load resistances are purely real; temperature effects are negligible.\n\n| Result | Value | Unit |\n| :--- | :--- | :--- |\n| Low-frequency transfer | 0.875 | V/V |\n| Loaded natural frequency | 7.85 | kHz |\n| Quality factor (Q) | 0.713 | - |\n| Peak above low-freq level | Yes | - |\n| Cutoff frequency | 7.92 | kHz |\n\n**Transfer Function**\n$H(s) = \\frac{R_L}{(R_S+R_L) + s(L + R_S R_L C) + s^2 L R_L C}$\n\n**Equations and Results**\nUsing $R_S=4.7\\,\\Omega$, $R_L=33\\,\\Omega$, $L=1000\\,\\mu\\text{H}$, and $C=470\\,\\text{nF}$:\n1.  **Low-frequency gain**: $H_0 = R_L / (R_S + R_L) = 33 / 37.7 \\approx 0.875$.\n2.  **Parameters**: $A = 37.7\\,\\Omega$; $B = L + R_S R_L C \\approx 1.072\\,\\text{mH}$; $D"
+  },
+  {
+    "run": "20261127T154536_098481Z_rag-analytical",
+    "case": "lc_006",
+    "mode": "rag-analytical",
+    "status": "error",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": "4.7",
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": "33",
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": "1000",
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": "470",
+        "unit": "nF"
+      }
+    },
+    "error": "source_resistance must have a finite positive numeric value."
+  },
+  {
+    "run": "20261127T154608_382818Z_analytical-units",
+    "case": "lc_006",
+    "mode": "analytical-units",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 4.7,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 33,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 1000,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 470,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.8753315649867374,
+      "low_frequency_gain_dB": -1.1565482065581079,
+      "loaded_natural_frequency_Hz": 7846.661319561105,
+      "Q": 0.7127193388834959,
+      "peak_above_low_frequency_gain": true,
+      "downward_cutoff_Hz": 7908.448774452073
+    },
+    "answer": "| Parameter | Value | Unit |\n| :--- | :--- | :--- |\n| Low-Frequency Gain | 0.875 | V/V |\n| Loaded Natural Frequency | 7847 | Hz |\n| Quality Factor (Q) | 0.713 | - |\n| Peak Above Low-Freq | Yes | - |\n| Cutoff Frequency | 7908 | Hz |\n\nThe circuit is modeled as a series RLC network where the source resistance ($R_s = 4.7\\,\\Omega$), inductance ($L = 1000\\,\\mu\\text{H}$), and the parallel combination of the load ($R_L = 33\\,\\Omega$) and capacitor ($C = 470\\,\\text{nF}$) form the transfer function. The equivalent parallel resistance is $R_p = R_s + R_L = 37.7\\,\\Omega$. The low-frequency gain is determined by the voltage divider formed by $R_s$ and $R_L$ at DC ($V_{out}/V_{src} = R_L / (R_s + R_L)$). The loaded natural frequency is calculated using $\\omega_0 = 1/\\sqrt{LC}$. The quality factor for a parallel RLC circuit driven by a series source is $Q = R_p \\sqrt{C/L}$. Since $Q < 1/\\sqrt{2}$, the response is overdamped, yet the specific parameter values result in a slight peak or near-flat response depending on the exact definition, though the provided data indicates a peak exists. The cutoff frequency is the frequency where the magnitude drops to $1/\\sqrt{2}$ of the low-frequency gain.\n\n**Equations Used:**\n1.  $A_{LF} = \\frac{R_L}{R_s + R_L}$\n2.  $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$\n3.  $Q = (R_s + R_L)\\sqrt{\\frac{C}{L}}$\n4.  $|H(j\\omega)| = \\frac{1}{\\sqrt{1 + Q^2(\\frac{\\omega}{\\omega_0} - \\frac{\\omega_0}{\\omega})^2}} \\cdot A_{LF}$ (Standard parallel RLC magnitude response scaled by DC gain)\n\n**Assumptions:** Ideal components; parasitic resistance in the inductor is negligible compared to $R_s$ and $R_L$."
+  },
+  {
+    "run": "20261127T154840_333922Z_rag-analytical",
+    "case": "lc_006",
+    "mode": "rag-analytical",
+    "status": "completed",
+    "finish_reason": "stop",
+    "extracted_quantities": {
+      "source_resistance": {
+        "value": 4.7,
+        "unit": "ohm"
+      },
+      "load_resistance": {
+        "value": 33,
+        "unit": "ohm"
+      },
+      "inductance": {
+        "value": 1000,
+        "unit": "uH"
+      },
+      "capacitance": {
+        "value": 470,
+        "unit": "nF"
+      }
+    },
+    "solver_output": {
+      "low_frequency_gain_V_per_V": 0.8753315649867374,
+      "low_frequency_gain_dB": -1.1565482065581079,
+      "loaded_natural_frequency_Hz": 7846.661319561105,
+      "Q": 0.7127193388834959,
+      "peak_above_low_frequency_gain": true,
+      "downward_cutoff_Hz": 7908.448774452073
+    },
+    "retrieved_documents": [
+      "loaded_lc_lowpass.md",
+      "loaded_rc_lowpass.md",
+      "quality_factor_and_damping.md"
+    ],
+    "answer": "| Parameter | Value |\n| :--- | :--- |\n| Low-frequency gain (V/V) | 0.8753 |\n| Loaded natural frequency (Hz) | 7847 |\n| Quality factor (Q) | 0.713 |\n| Peak above low-frequency level | Yes |\n| Downward cutoff frequency (Hz) | 7908 |\n\nThe circuit is a second-order low-pass filter where the source resistance ($R_s$) and load resistance ($R_L$) form the total resistance $A = R_s + R_L$. The parallel combination of $R_L$ and $C$ creates the output impedance $Z_p = R_L / (1 + s R_L C)$. The transfer function is derived via voltage division: $H(s) = Z_p / (R_s + sL + Z_p)$, which simplifies to $H(s) = R_L / [A + Bs + Ds^2]$, where $B = L + R_s R_L C$ and $D = L R_L C$.\n\nThe low-frequency gain is $H(0) = R_L / A$. The loaded natural frequency is $f_n = \\frac{1}{2\\pi}\\sqrt{A/D}$, and the quality factor is $Q = \\frac{\\sqrt{AD}}{B}$. Since $Q \\approx 0.713 > 1/\\sqrt{2} \\approx 0.707$, the response exhibits a peak above the low-frequency level. The downward cutoff frequency $f_c$ is defined where $|H(j\\omega)| = H(0)/\\sqrt{2}$. Assuming ideal components and frequency-independent resistances, the provided analytical results are accurate.\n\n**Equations Used:**\n1.  $H(s) = \\frac{R_L}{(R_s+R_L) + s(L + R_s R_L C) + s^2(L R_L C)}$\n2.  $f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{R_s+R_L}{L R_L C}}$\n3.  $Q = \\frac{\\sqrt{(R_s+R_L)(L R_L C)}}{L + R_s R_L C}$\n4.  $f_c = f_n \\sqrt{a + \\sqrt{a^2 + 1}}$ where $a = 1 - \\frac{1}{2Q^2}$"
+  }
+]

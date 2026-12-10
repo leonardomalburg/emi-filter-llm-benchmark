@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.env
+runs/
+/*.zip
+/papers and refs/
+/emi_filter_project_handover*.md
+

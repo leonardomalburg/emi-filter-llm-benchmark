@@ -1,0 +1,8 @@
+{
+  "lc_001": {"source_resistance_ohm": 5, "load_resistance_ohm": 100, "inductance_uH": 47, "capacitance_nF": 220},
+  "lc_002": {"source_resistance_ohm": 68, "load_resistance_ohm": 33, "inductance_uH": 330, "capacitance_nF": 22},
+  "lc_003": {"source_resistance_ohm": 20, "load_resistance_ohm": 200, "inductance_uH": 470, "capacitance_nF": 10},
+  "lc_004": {"source_resistance_ohm": 150, "load_resistance_ohm": 100, "inductance_uH": 100, "capacitance_nF": 220},
+  "lc_005": {"source_resistance_ohm": 33, "load_resistance_ohm": 68, "inductance_uH": 47, "capacitance_nF": 47},
+  "lc_006": {"source_resistance_ohm": 4.7, "load_resistance_ohm": 33, "inductance_uH": 1000, "capacitance_nF": 470}
+}
