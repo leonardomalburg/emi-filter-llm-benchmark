@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 from datasets import load_dataset
 from peft import LoraConfig
-from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
+from transformers import AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
 from trl import SFTConfig, SFTTrainer
 
 MODEL = "Qwen/Qwen3.5-9B"
@@ -29,7 +29,7 @@ def main():
         MODEL, revision=REVISION, quantization_config=quantization, device_map="auto"
     )
     model.config.use_cache = False
-    processor = AutoProcessor.from_pretrained(MODEL, revision=REVISION)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     datasets = load_dataset("json", data_files={
         "train": str(DATA / "train.jsonl"),
         "validation": str(DATA / "validation.jsonl"),
@@ -59,7 +59,7 @@ def main():
     )
     trainer = SFTTrainer(
         model=model,
-        processing_class=processor.tokenizer,
+        processing_class=tokenizer,
         train_dataset=datasets["train"],
         eval_dataset=datasets["validation"],
         peft_config=adapter,
@@ -67,7 +67,7 @@ def main():
     )
     trainer.train()
     trainer.save_model("adapter_output")
-    processor.save_pretrained("adapter_output")
+    tokenizer.save_pretrained("adapter_output")
 
 
 if __name__ == "__main__":

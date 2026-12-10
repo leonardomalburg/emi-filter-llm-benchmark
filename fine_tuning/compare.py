@@ -5,7 +5,7 @@ from pathlib import Path
 
 import torch
 from peft import PeftModel
-from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig, set_seed
+from transformers import AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig, set_seed
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -26,8 +26,7 @@ def main():
     model = AutoModelForImageTextToText.from_pretrained(
         MODEL, revision=REVISION, quantization_config=quantization, device_map="auto"
     )
-    processor = AutoProcessor.from_pretrained(MODEL, revision=REVISION)
-    tokenizer = processor.tokenizer
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     answers = []
 
     def evaluate(label, current_model):
