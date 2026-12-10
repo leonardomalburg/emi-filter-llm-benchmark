@@ -1,5 +1,6 @@
 """Run the same six questions on a base model and a saved LoRA adapter."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -16,7 +17,8 @@ REVISION = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
 
 
 def main():
-    cases = json.loads((ROOT / "test_cases.json").read_text(encoding="utf-8-sig"))
+    case_file = ROOT / "fine_tuning" / "expanded" / "test_cases.json" if os.environ.get("EXPANDED_DATA") == "1" else ROOT / "test_cases.json"
+    cases = json.loads(case_file.read_text(encoding="utf-8-sig"))
     quantization = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -58,6 +60,11 @@ def main():
             Path("comparison_results.json").write_text(
                 json.dumps(answers, indent=2, ensure_ascii=False), encoding="utf-8"
             )
+            if os.environ.get("EXPANDED_DATA") == "1" and len(answers) % 10 == 0:
+                from huggingface_hub import HfApi
+                HfApi().upload_file(repo_id="leonardomalburg/emi-lc-lora-pilot",
+                                    path_or_fileobj="comparison_results.json",
+                                    path_in_repo="expanded-experiment/comparison_results.json")
             print(label, case_id, "complete" if complete else "incomplete", flush=True)
 
     evaluate("base", model)

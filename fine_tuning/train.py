@@ -19,6 +19,7 @@ DATA = Path(__file__).resolve().parent
 
 
 def main():
+    data_directory = DATA / "expanded" if os.environ.get("EXPANDED_DATA") == "1" else DATA
     quantization = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -31,8 +32,8 @@ def main():
     model.config.use_cache = False
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     datasets = load_dataset("json", data_files={
-        "train": str(DATA / "train.jsonl"),
-        "validation": str(DATA / "validation.jsonl"),
+        "train": str(data_directory / "train.jsonl"),
+        "validation": str(data_directory / "validation.jsonl"),
     })
     datasets = datasets.map(lambda row: {"chat_template_kwargs": {"enable_thinking": False}})
     adapter = LoraConfig(

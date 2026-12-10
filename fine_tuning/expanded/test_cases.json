@@ -1,0 +1,602 @@
+{
+  "fresh_001": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 180,
+    "inductance_uH": 560,
+    "capacitance_nF": 150
+  },
+  "fresh_002": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 68,
+    "capacitance_nF": 47
+  },
+  "fresh_003": {
+    "source_resistance_ohm": 27,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 47,
+    "capacitance_nF": 150
+  },
+  "fresh_004": {
+    "source_resistance_ohm": 82,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 150,
+    "capacitance_nF": 100
+  },
+  "fresh_005": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 47,
+    "inductance_uH": 560,
+    "capacitance_nF": 680
+  },
+  "fresh_006": {
+    "source_resistance_ohm": 39,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 22,
+    "capacitance_nF": 68
+  },
+  "fresh_007": {
+    "source_resistance_ohm": 56,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 22,
+    "capacitance_nF": 470
+  },
+  "fresh_008": {
+    "source_resistance_ohm": 56,
+    "load_resistance_ohm": 150,
+    "inductance_uH": 270,
+    "capacitance_nF": 47
+  },
+  "fresh_009": {
+    "source_resistance_ohm": 6.8,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 150,
+    "capacitance_nF": 33
+  },
+  "fresh_010": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 1000,
+    "capacitance_nF": 33
+  },
+  "fresh_011": {
+    "source_resistance_ohm": 120,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 22,
+    "capacitance_nF": 68
+  },
+  "fresh_012": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 47,
+    "capacitance_nF": 680
+  },
+  "fresh_013": {
+    "source_resistance_ohm": 27,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 68,
+    "capacitance_nF": 220
+  },
+  "fresh_014": {
+    "source_resistance_ohm": 82,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 820,
+    "capacitance_nF": 220
+  },
+  "fresh_015": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 22,
+    "capacitance_nF": 680
+  },
+  "fresh_016": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 47,
+    "capacitance_nF": 68
+  },
+  "fresh_017": {
+    "source_resistance_ohm": 82,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 560,
+    "capacitance_nF": 22
+  },
+  "fresh_018": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 270,
+    "capacitance_nF": 220
+  },
+  "fresh_019": {
+    "source_resistance_ohm": 39,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 820,
+    "capacitance_nF": 680
+  },
+  "fresh_020": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 100,
+    "capacitance_nF": 22
+  },
+  "fresh_021": {
+    "source_resistance_ohm": 6.8,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 820,
+    "capacitance_nF": 680
+  },
+  "fresh_022": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 1000,
+    "capacitance_nF": 15
+  },
+  "fresh_023": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 100,
+    "capacitance_nF": 150
+  },
+  "fresh_024": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 560,
+    "capacitance_nF": 15
+  },
+  "fresh_025": {
+    "source_resistance_ohm": 56,
+    "load_resistance_ohm": 150,
+    "inductance_uH": 68,
+    "capacitance_nF": 100
+  },
+  "fresh_026": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 560,
+    "capacitance_nF": 68
+  },
+  "fresh_027": {
+    "source_resistance_ohm": 6.8,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 68,
+    "capacitance_nF": 680
+  },
+  "fresh_028": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 820,
+    "capacitance_nF": 22
+  },
+  "fresh_029": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 47,
+    "inductance_uH": 820,
+    "capacitance_nF": 68
+  },
+  "fresh_030": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 47,
+    "capacitance_nF": 33
+  },
+  "fresh_031": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 1000,
+    "capacitance_nF": 100
+  },
+  "fresh_032": {
+    "source_resistance_ohm": 27,
+    "load_resistance_ohm": 180,
+    "inductance_uH": 560,
+    "capacitance_nF": 68
+  },
+  "fresh_033": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 180,
+    "inductance_uH": 150,
+    "capacitance_nF": 470
+  },
+  "fresh_034": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 180,
+    "inductance_uH": 22,
+    "capacitance_nF": 47
+  },
+  "fresh_035": {
+    "source_resistance_ohm": 56,
+    "load_resistance_ohm": 270,
+    "inductance_uH": 22,
+    "capacitance_nF": 150
+  },
+  "fresh_036": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 180,
+    "inductance_uH": 1000,
+    "capacitance_nF": 47
+  },
+  "fresh_037": {
+    "source_resistance_ohm": 39,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 820,
+    "capacitance_nF": 68
+  },
+  "fresh_038": {
+    "source_resistance_ohm": 27,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 68,
+    "capacitance_nF": 15
+  },
+  "fresh_039": {
+    "source_resistance_ohm": 27,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 560,
+    "capacitance_nF": 680
+  },
+  "fresh_040": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 47,
+    "inductance_uH": 68,
+    "capacitance_nF": 100
+  },
+  "fresh_041": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 68,
+    "capacitance_nF": 33
+  },
+  "fresh_042": {
+    "source_resistance_ohm": 27,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 820,
+    "capacitance_nF": 15
+  },
+  "fresh_043": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 150,
+    "inductance_uH": 820,
+    "capacitance_nF": 15
+  },
+  "fresh_044": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 47,
+    "inductance_uH": 560,
+    "capacitance_nF": 68
+  },
+  "fresh_045": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 47,
+    "capacitance_nF": 33
+  },
+  "fresh_046": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 22,
+    "capacitance_nF": 470
+  },
+  "fresh_047": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 68,
+    "capacitance_nF": 100
+  },
+  "fresh_048": {
+    "source_resistance_ohm": 120,
+    "load_resistance_ohm": 150,
+    "inductance_uH": 820,
+    "capacitance_nF": 330
+  },
+  "fresh_049": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 820,
+    "capacitance_nF": 220
+  },
+  "fresh_050": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 1000,
+    "capacitance_nF": 15
+  },
+  "fresh_051": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 1000,
+    "capacitance_nF": 330
+  },
+  "fresh_052": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 68,
+    "capacitance_nF": 22
+  },
+  "fresh_053": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 47,
+    "capacitance_nF": 22
+  },
+  "fresh_054": {
+    "source_resistance_ohm": 120,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 820,
+    "capacitance_nF": 100
+  },
+  "fresh_055": {
+    "source_resistance_ohm": 39,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 22,
+    "capacitance_nF": 22
+  },
+  "fresh_056": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 1000,
+    "capacitance_nF": 15
+  },
+  "fresh_057": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 47,
+    "inductance_uH": 820,
+    "capacitance_nF": 470
+  },
+  "fresh_058": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 270,
+    "capacitance_nF": 220
+  },
+  "fresh_059": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 150,
+    "capacitance_nF": 470
+  },
+  "fresh_060": {
+    "source_resistance_ohm": 120,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 820,
+    "capacitance_nF": 68
+  },
+  "fresh_061": {
+    "source_resistance_ohm": 6.8,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 560,
+    "capacitance_nF": 15
+  },
+  "fresh_062": {
+    "source_resistance_ohm": 82,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 68,
+    "capacitance_nF": 15
+  },
+  "fresh_063": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 68,
+    "capacitance_nF": 680
+  },
+  "fresh_064": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 100,
+    "capacitance_nF": 15
+  },
+  "fresh_065": {
+    "source_resistance_ohm": 82,
+    "load_resistance_ohm": 270,
+    "inductance_uH": 270,
+    "capacitance_nF": 47
+  },
+  "fresh_066": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 270,
+    "capacitance_nF": 33
+  },
+  "fresh_067": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 560,
+    "capacitance_nF": 33
+  },
+  "fresh_068": {
+    "source_resistance_ohm": 56,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 22,
+    "capacitance_nF": 47
+  },
+  "fresh_069": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 820,
+    "capacitance_nF": 47
+  },
+  "fresh_070": {
+    "source_resistance_ohm": 27,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 820,
+    "capacitance_nF": 68
+  },
+  "fresh_071": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 100,
+    "capacitance_nF": 220
+  },
+  "fresh_072": {
+    "source_resistance_ohm": 39,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 150,
+    "capacitance_nF": 150
+  },
+  "fresh_073": {
+    "source_resistance_ohm": 27,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 560,
+    "capacitance_nF": 100
+  },
+  "fresh_074": {
+    "source_resistance_ohm": 6.8,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 68,
+    "capacitance_nF": 220
+  },
+  "fresh_075": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 560,
+    "capacitance_nF": 150
+  },
+  "fresh_076": {
+    "source_resistance_ohm": 39,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 22,
+    "capacitance_nF": 150
+  },
+  "fresh_077": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 47,
+    "inductance_uH": 270,
+    "capacitance_nF": 150
+  },
+  "fresh_078": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 1000,
+    "capacitance_nF": 68
+  },
+  "fresh_079": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 150,
+    "inductance_uH": 100,
+    "capacitance_nF": 220
+  },
+  "fresh_080": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 1000,
+    "capacitance_nF": 330
+  },
+  "fresh_081": {
+    "source_resistance_ohm": 56,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 100,
+    "capacitance_nF": 22
+  },
+  "fresh_082": {
+    "source_resistance_ohm": 82,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 150,
+    "capacitance_nF": 33
+  },
+  "fresh_083": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 68,
+    "capacitance_nF": 220
+  },
+  "fresh_084": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 47,
+    "capacitance_nF": 68
+  },
+  "fresh_085": {
+    "source_resistance_ohm": 120,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 150,
+    "capacitance_nF": 220
+  },
+  "fresh_086": {
+    "source_resistance_ohm": 82,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 47,
+    "capacitance_nF": 15
+  },
+  "fresh_087": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 150,
+    "capacitance_nF": 220
+  },
+  "fresh_088": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 82,
+    "inductance_uH": 560,
+    "capacitance_nF": 150
+  },
+  "fresh_089": {
+    "source_resistance_ohm": 6.8,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 1000,
+    "capacitance_nF": 33
+  },
+  "fresh_090": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 270,
+    "inductance_uH": 68,
+    "capacitance_nF": 47
+  },
+  "fresh_091": {
+    "source_resistance_ohm": 8.2,
+    "load_resistance_ohm": 39,
+    "inductance_uH": 68,
+    "capacitance_nF": 33
+  },
+  "fresh_092": {
+    "source_resistance_ohm": 12,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 820,
+    "capacitance_nF": 220
+  },
+  "fresh_093": {
+    "source_resistance_ohm": 6.8,
+    "load_resistance_ohm": 270,
+    "inductance_uH": 100,
+    "capacitance_nF": 100
+  },
+  "fresh_094": {
+    "source_resistance_ohm": 39,
+    "load_resistance_ohm": 22,
+    "inductance_uH": 68,
+    "capacitance_nF": 15
+  },
+  "fresh_095": {
+    "source_resistance_ohm": 4.7,
+    "load_resistance_ohm": 180,
+    "inductance_uH": 47,
+    "capacitance_nF": 470
+  },
+  "fresh_096": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 120,
+    "inductance_uH": 47,
+    "capacitance_nF": 150
+  },
+  "fresh_097": {
+    "source_resistance_ohm": 180,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 270,
+    "capacitance_nF": 330
+  },
+  "fresh_098": {
+    "source_resistance_ohm": 18,
+    "load_resistance_ohm": 56,
+    "inductance_uH": 150,
+    "capacitance_nF": 680
+  },
+  "fresh_099": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 390,
+    "inductance_uH": 47,
+    "capacitance_nF": 470
+  },
+  "fresh_100": {
+    "source_resistance_ohm": 3.3,
+    "load_resistance_ohm": 33,
+    "inductance_uH": 820,
+    "capacitance_nF": 680
+  }
+}
