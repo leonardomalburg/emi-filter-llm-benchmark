@@ -72,9 +72,9 @@ def convert_quantities(arguments):
 
 
 
-def retrieve_knowledge(query, limit=3):
+def retrieve_knowledge(query, limit=3, directory=None):
     """Rank Markdown documents by word overlap using TF-IDF cosine similarity."""
-    directory = ROOT / "knowledge"
+    directory = directory or ROOT / "knowledge"
     paths = sorted(directory.glob("*.md"))
     if not paths:
         raise ValueError(f"No Markdown files found in {directory}.")

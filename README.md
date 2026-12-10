@@ -1,28 +1,33 @@
-# Loaded LC filter benchmark
+# Loaded LC filter: evaluating language-model answers
 
-How well does Qwen3.5-9B analyse a loaded LC low-pass filter? I ran six circuit cases with the model alone, with retrieved engineering notes, with a Python solver, and with both. The solver gave the model reliable numbers to report after successful input extraction. The explanations still needed an engineering check.
+This work in progress explores how a language model handles a simple engineering problem: the frequency response of an ideal, loaded LC low-pass filter. The circuit has a source resistance and series inductor feeding a capacitor in parallel with a resistive load. The answers are checked against an analytical reference and an independent numerical check.
 
-The circuit has a source resistance and series inductor feeding a capacitor in parallel with a resistive load. Each task asks for the low-frequency voltage gain relative to the open-circuit source, the loaded natural frequency, the quality factor, whether the magnitude peaks above its low-frequency level, and the downward cutoff at the low-frequency gain divided by √2.
+The aim is to compare the model on its own with retrieved reference notes, a Python analytical solver and a small fine-tuned adapter. This is a narrow test of one circuit topology, not a practical EMI filter design tool.
 
-| Condition | What the workflow does | Correct tables on first attempt |
-| --- | --- | ---: |
-| Model alone | The model works from the circuit description. | 0/6 |
-| RAG | The model receives relevant local notes and does the calculation. | 0/6 |
-| Analytical solver | The model extracts values and units. Python converts them to SI and solves the circuit. The model reports and explains the result. | 6/6 |
-| RAG + analytical solver | The model receives both the solver output and retrieved notes when it writes the answer. | 5/6 |
+## Results so far
 
-The sixth RAG + solver case passed on a retry after the first extraction returned strings in place of JSON numbers. See [the results](RESULTS.md) for per-case scores, example errors and the reference values. [The recorded answers](benchmark_answers.json) include the failed attempt and the responses that reached the output limit.
+- In an earlier six-case experiment, the original model produced no fully correct tables on its own or with RAG. The analytical workflow produced six correct tables; RAG plus the solver produced five on the first attempt. These scores measure the five requested table entries, not the correctness of the explanations. See [the six-case review](RESULTS.md).
+- In a separate 100-case experiment, the fine-tuned model produced the correct low-frequency gain in 99 cases, compared with seven for the original model. Neither produced all five correct values in any case. Frequency and Q were particularly weak. See [the fine-tuning results](fine_tuning/expanded/RESULTS.md).
+- A later paired comparison used four previously inspected cases across both models, with and without RAG and the solver. No answer passed all five table checks. The solver-assisted attempts failed during input extraction, before reaching the solver. See [the paired comparison](fine_tuning/RAG_COMPARISON.md).
 
-## Run locally
+**These are separate experiments.** The six-case runs used hosted inference; the 100-case comparison used a GPU with a quantized model and an adapter. Their scores cannot be used to rank RAG, the solver and fine-tuning against each other. The later paired comparison used a shared setup, but only four development cases and one attempt per condition.
 
-The scripts use the Python standard library. The reference check runs offline. It compares the analytical solver against circuit state equations and a numerical check using complex impedances.
+The 100-case examples use new component combinations but the same ideal topology and similar wording. In the first ten base-model answers the adapter was not loaded, whereas subsequent base answers were generated with the adapter loaded but disabled. These details limit the conclusions.
+
+## Check the reference and scores
+
+The scripts below use the Python standard library and run without a model or network connection:
 
 ```powershell
 python verify_reference.py
+python fine_tuning/expanded/score_results.py
 ```
 
+The first script compares the analytical equations against independent circuit state equations and numerical complex-impedance calculations for the six development cases. The second reproduces the saved 100-case table scores. Table scoring uses a 1% relative tolerance for numeric values, requires the correct peak decision, and treats incomplete answers as failures. Explanations and equations require a separate review.
 
-To run the model, use a Hugging Face login or set `HF_TOKEN` in your environment. The runner routes requests to DeepInfra and may use inference credits.
+## Run the original hosted workflow
+
+Set `HF_TOKEN` or use a Hugging Face login. These commands use the DeepInfra inference provider and may incur charges:
 
 ```powershell
 python benchmark.py check
@@ -32,10 +37,8 @@ python benchmark.py analytical-units --case lc_001
 python benchmark.py rag-analytical --case lc_001
 ```
 
+The original cases are in [evaluation_cases.json](evaluation_cases.json), and the saved responses are in [benchmark_answers.json](benchmark_answers.json). Retrieval uses TF-IDF and cosine similarity on the Markdown notes in [knowledge](knowledge/). The solver workflow first asks the model to extract the component values and units, then uses Python to calculate the results.
 
-Use `lc_001` through `lc_006` from [evaluation_cases.json](evaluation_cases.json). New run traces are saved in `runs/`. Retrieval augmented generation (RAG) uses TF-IDF and cosine similarity to rank the Markdown notes in [knowledge/](knowledge/). By default the runner retrieves up to three notes.
+## Scope and next steps
 
-## Scope
-
-The benchmark covers six development cases, one ideal topology and one hosted model. The circuit uses ideal components and constant resistive terminations. The runs evaluate voltage transfer for that circuit. They provide no measurement of real filter performance or insertion loss. A future fine-tuning experiment would need fresh cases and the same scoring rules for the base and tuned models.
-
+The model assumes ideal components and constant resistive terminations. The results do not measure real EMI attenuation, insertion loss or the effects of parasitics and layout. The focused reference in [knowledge_improved](knowledge_improved/) was tested on four development cases; it did not make the numerical answers reliable. Further work could improve input extraction and evaluate a fresh, broader set of cases.

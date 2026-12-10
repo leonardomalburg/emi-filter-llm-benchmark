@@ -27,9 +27,9 @@ and assess results, explanations, extraction failures, and incomplete responses.
 - `generate_pilot.py` recreates them from the project solver using a fixed seed.
 
 Each JSONL row has a `messages` array with a user message and an assistant
-message. A training service may require conversion to its own schema. No model
-has been fine-tuned with this data. Review the data and provider compatibility
-before starting a training job.
+message. The pilot fine-tuning experiment and its results are described in
+[EXPERIMENT.md](EXPERIMENT.md) and [RESULTS.md](RESULTS.md). A later experiment
+used an expanded dataset; see [expanded/RESULTS.md](expanded/RESULTS.md).
 
 To reproduce the data from the project root, run
 
