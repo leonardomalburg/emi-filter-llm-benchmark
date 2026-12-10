@@ -36,3 +36,23 @@ To reproduce the data from the project root, run
 ```powershell
 python fine_tuning\generate_pilot.py
 ```
+
+## Additional ngspice-checked examples
+
+`generate_spice_cases.py` generates more ideal loaded-LC questions with varied
+component values. It excludes the existing development, pilot, and test tuples.
+The analytical solver supplies the labels. For each new circuit ngspice checks
+the gain near DC, at the natural frequency, at the calculated cutoff, and at
+the predicted peak when present. These checks cover selected frequencies;
+they do not independently establish every analytical formula or validate real
+filter performance. Half of the examples have a peak.
+
+For example, on Windows use the ngspice console executable:
+
+```powershell
+python fine_tuning\generate_spice_cases.py --ngspice 'C:\Tools\ngspice-47_64\Spice64\bin\ngspice_con.exe' --count 60
+```
+
+The generated file includes questions, answers, circuit values and simulation
+checks. The script refuses to overwrite an existing output. The additional
+examples are kept separate from the first fine-tuning experiment.

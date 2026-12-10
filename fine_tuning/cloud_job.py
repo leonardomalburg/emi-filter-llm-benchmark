@@ -35,9 +35,12 @@ def main():
     api.upload_folder(repo_id=REPO, folder_path="adapter_output", path_in_repo=f"{prefix}/adapter")
     api.upload_file(repo_id=REPO, path_or_fileobj="run_metadata.json", path_in_repo=f"{prefix}/run_metadata.json")
     if not metadata["smoke_test"]:
-        subprocess.run([sys.executable, "fine_tuning/compare.py"], check=True)
-        api.upload_file(repo_id=REPO, path_or_fileobj="comparison_results.json",
-                        path_in_repo=f"{prefix}/comparison_results.json")
+        try:
+            subprocess.run([sys.executable, "fine_tuning/compare.py"], check=True)
+        finally:
+            if Path("comparison_results.json").exists():
+                api.upload_file(repo_id=REPO, path_or_fileobj="comparison_results.json",
+                                path_in_repo=f"{prefix}/comparison_results.json")
     print("Results saved to private Hugging Face repository.", flush=True)
 
 
